@@ -8,11 +8,11 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/v1/dashboard", label: "Dashboard" },
-  { href: "/v1/income", label: "Income" },
-  { href: "/v1/expenses", label: "Expenses" },
-  { href: "/v1/history", label: "History" },
-  { href: "/v1/settings", label: "Settings" },
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/income", label: "Income" },
+  { href: "/expenses", label: "Expenses" },
+  { href: "/history", label: "History" },
+  { href: "/settings", label: "Settings" },
 ] as const;
 
 export function V1AppNav() {
@@ -23,7 +23,7 @@ export function V1AppNav() {
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <Link
-            href="/v1/dashboard"
+            href="/dashboard"
             className="font-display text-lg font-semibold tracking-[-0.04em]"
           >
             60-30-10

@@ -1,4 +1,4 @@
-/* Scoped Print-Tech Paper tokens — only under [data-design="v1"] */
+/* Print-Tech Paper tokens — active when [data-design="v1"] is on the document */
 
 [data-design="v1"] {
   --background: oklch(0.92 0.018 130);
@@ -158,7 +158,7 @@
   height: 100%;
 }
 
-/* Shared primitive overrides — keep live app untouched */
+/* Shared primitive overrides */
 [data-design="v1"] [data-slot="button"],
 [data-design="v1"] input,
 [data-design="v1"] select,
@@ -180,6 +180,24 @@
 [data-design="v1"] .rounded-full.h-2,
 [data-design="v1"] [role="progressbar"] {
   border-radius: 0;
+}
+
+/* In-page nav (#explain, #calculator, #footer) */
+html:has([data-design="v1"]) {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has([data-design="v1"]) {
+    scroll-behavior: auto;
+  }
+}
+
+html:has([data-design="v1"]) #explain,
+html:has([data-design="v1"]) #calculator,
+html:has([data-design="v1"]) #footer,
+html:has([data-design="v1"]) #main {
+  scroll-margin-top: 5.5rem;
 }
 
 /* Side scroll rulers — frame the sheet */

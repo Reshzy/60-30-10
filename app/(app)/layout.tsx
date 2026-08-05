@@ -1,7 +1,7 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
-import { AppNav } from "@/components/layout/app-nav";
+import { V1AppNav } from "@/components/v1/app-nav";
 import { ensureUserSettings } from "@/lib/queries";
 
 export default async function AppLayout({
@@ -12,15 +12,15 @@ export default async function AppLayout({
   const { userId } = await auth();
 
   if (!userId) {
-    redirect("/sign-in");
+    redirect("/sign-in?redirect_url=/dashboard");
   }
 
   await ensureUserSettings(userId);
 
   return (
     <div className="flex min-h-svh flex-col bg-background">
-      <AppNav />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
+      <V1AppNav />
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
         {children}
       </main>
     </div>

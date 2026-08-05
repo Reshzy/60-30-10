@@ -1,11 +1,5 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { IncomeForm } from "@/components/forms/income-form";
+import { FigLabel } from "@/components/v1/marginalia";
 
 export const metadata = {
   title: "Income",
@@ -14,22 +8,26 @@ export const metadata = {
 export default function IncomePage() {
   return (
     <div className="mx-auto max-w-lg space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Add income</h1>
-        <p className="text-muted-foreground">
+      <div className="space-y-3">
+        <FigLabel figure="02" title="Income Entry" meta="Credit" />
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.04em]">
+          Add income
+        </h1>
+        <p className="text-sm text-muted-foreground">
           New income is split automatically using your allocation percentages.
         </p>
       </div>
 
-      <Card className="shadow-soft border-border/70">
-        <CardHeader>
-          <CardTitle>Income</CardTitle>
-          <CardDescription>Amount is required. Source is optional.</CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div className="border border-border bg-card/20">
+        <div className="border-b border-border px-4 py-3 sm:px-5">
+          <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+            Income · Amount required · Source optional
+          </p>
+        </div>
+        <div className="px-4 py-5 sm:px-5">
           <IncomeForm />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }

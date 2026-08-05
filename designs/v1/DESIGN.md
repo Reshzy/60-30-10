@@ -4,7 +4,7 @@
 
 Creative North Star: **"The Financial Survey Sheet."** A calm budget app that reads like a printed technical report on sage paper — hairline rules, mono marginalia, grotesk headlines, one intentional orange accent.
 
-Mode: Persuade on `/v1`, Operate on `/v1/*` app routes.
+Mode: Persuade on `/`, Operate on app routes (`/dashboard`, `/income`, `/expenses`, `/history`, `/settings`).
 
 ## 02 Colors
 

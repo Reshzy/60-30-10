@@ -7,6 +7,10 @@ type SignUpPageProps = {
 function safeRedirectUrl(value: string | undefined, fallback: string) {
   if (!value) return fallback;
   if (!value.startsWith("/") || value.startsWith("//")) return fallback;
+  // Legacy preview paths → live routes
+  if (value === "/v1" || value.startsWith("/v1/")) {
+    return value.replace(/^\/v1/, "") || "/";
+  }
   return value;
 }
 
@@ -19,11 +23,7 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
       <SignUp
         fallbackRedirectUrl={redirectUrl}
         forceRedirectUrl={redirectUrl}
-        signInUrl={
-          redirectUrl.startsWith("/v1")
-            ? `/sign-in?redirect_url=${encodeURIComponent(redirectUrl)}`
-            : "/sign-in"
-        }
+        signInUrl={`/sign-in?redirect_url=${encodeURIComponent(redirectUrl)}`}
         appearance={{
           elements: {
             rootBox: "mx-auto",

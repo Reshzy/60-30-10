@@ -19,7 +19,7 @@ export async function LandingHeader() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-3 sm:px-6 sm:py-4">
         <div className="flex items-center justify-between gap-4">
           <Link
-            href="/v1"
+            href="/"
             className="font-display text-lg font-semibold tracking-[-0.04em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             60-30-10
@@ -44,7 +44,7 @@ export async function LandingHeader() {
             <ThemeToggle />
             {userId ? (
               <Link
-                href="/v1/dashboard"
+                href="/dashboard"
                 className={cn(
                   buttonVariants({ size: "sm" }),
                   "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"
@@ -55,7 +55,7 @@ export async function LandingHeader() {
             ) : (
               <>
                 <Link
-                  href="/sign-in?redirect_url=%2Fv1%2Fdashboard"
+                  href="/sign-in?redirect_url=%2Fdashboard"
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "sm" }),
                     "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"
@@ -64,7 +64,7 @@ export async function LandingHeader() {
                   Sign in
                 </Link>
                 <Link
-                  href="/sign-up?redirect_url=%2Fv1%2Fdashboard"
+                  href="/sign-up?redirect_url=%2Fdashboard"
                   className={cn(
                     buttonVariants({ size: "sm" }),
                     "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"

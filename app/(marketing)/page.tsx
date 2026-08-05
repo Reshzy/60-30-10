@@ -1,59 +1,46 @@
-import { auth } from "@clerk/nextjs/server";
-import Link from "next/link";
+import { Hero } from "@/components/v1/hero";
+import { LandingFooter } from "@/components/v1/landing-footer";
+import { LandingHeader } from "@/components/v1/landing-header";
+import { V1BudgetCalculator } from "@/components/v1/budget-calculator";
+import { FigLabel } from "@/components/v1/marginalia";
+import { ScrollRulers } from "@/components/v1/scroll-rulers";
 
-import { BudgetCalculator } from "@/components/calculator/budget-calculator";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-
-export default async function LandingPage() {
-  const { userId } = await auth();
-
+export default function LandingPage() {
   return (
-    <div className="flex min-h-svh flex-col bg-background">
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
-        <p className="text-lg font-semibold tracking-tight">60-30-10</p>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          {userId ? (
-            <Link
-              href="/dashboard"
-              className={cn(buttonVariants({ size: "sm" }))}
-            >
-              Dashboard
-            </Link>
-          ) : (
-            <>
-              <Link
-                href="/sign-in"
-                className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
-              >
-                Sign in
-              </Link>
-              <Link
-                href="/sign-up"
-                className={cn(buttonVariants({ size: "sm" }))}
-              >
-                Start Tracking
-              </Link>
-            </>
-          )}
-        </div>
-      </header>
+    <div className="relative flex min-h-svh flex-col sm:px-6 lg:px-10">
+      <a
+        href="#main"
+        className="sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:h-auto focus:w-auto focus:overflow-visible focus:rounded-[2px] focus:bg-primary focus:px-3 focus:py-2 focus:font-mono focus:text-[10px] focus:tracking-[0.12em] focus:text-primary-foreground focus:uppercase focus:whitespace-nowrap"
+      >
+        Skip to content
+      </a>
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
-        <section className="max-w-2xl space-y-4">
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            60-30-10
-          </h1>
-          <p className="max-w-xl text-lg text-muted-foreground text-pretty">
-            Split income into Needs, Wants, and Savings. Track spending against
-            each bucket with a calm, minimal dashboard.
+      <ScrollRulers />
+
+      <LandingHeader />
+
+      <main
+        id="main"
+        className="flex flex-1 flex-col gap-12 pb-16 pt-6 sm:gap-16 sm:pt-10"
+      >
+        <Hero />
+
+        <section
+          id="explain"
+          className="mx-auto w-full max-w-6xl scroll-mt-8 space-y-4 px-4 sm:px-6"
+        >
+          <FigLabel figure="01" title="What 60-30-10 Does" meta="Sheet 1 / 2" />
+          <p className="max-w-[65ch] text-base leading-relaxed text-muted-foreground text-pretty">
+            Assign every dollar a role. Income splits into Needs, Wants, and
+            Savings. Spending draws from the right bucket — so the books stay
+            clear.
           </p>
         </section>
 
-        <BudgetCalculator />
+        <V1BudgetCalculator />
       </main>
+
+      <LandingFooter />
     </div>
   );
 }

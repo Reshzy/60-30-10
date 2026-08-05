@@ -1,9 +1,10 @@
 {
   "approved": true,
-  "surface": "/v1",
+  "surface": "/",
   "world": "print-tech-editorial",
   "northStar": "The Financial Survey Sheet",
   "seedKey": "v1-print-tech-paper",
   "approvedAt": "2026-08-05T07:15:00.000Z",
-  "notes": "Direction lock for print-tech preview. Contour plate remains intentional CSS stand-in. Live / not yet promoted."
+  "promotedAt": "2026-08-05T07:30:00.000Z",
+  "notes": "Print-tech promoted to live tree. Contour plate remains intentional CSS stand-in. Legacy /v1/* redirects to main routes."
 }

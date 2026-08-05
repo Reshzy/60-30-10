@@ -2,6 +2,7 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
 import { TransactionList } from "@/components/history/transaction-list";
+import { FigLabel, RecordStrip } from "@/components/v1/marginalia";
 import { getHistory } from "@/lib/queries";
 
 export const metadata = {
@@ -10,7 +11,7 @@ export const metadata = {
 
 export default async function HistoryPage() {
   const { userId } = await auth();
-  if (!userId) redirect("/sign-in");
+  if (!userId) redirect("/sign-in?redirect_url=/history");
 
   const rows = await getHistory(userId);
   const items = rows.map((row) => ({
@@ -20,14 +21,26 @@ export default async function HistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">History</h1>
-        <p className="text-muted-foreground">
+      <div className="space-y-3">
+        <FigLabel
+          figure="04"
+          title="Transaction Ledger"
+          meta={`${items.length} rows`}
+        />
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.04em]">
+          History
+        </h1>
+        <p className="text-sm text-muted-foreground">
           Chronological list of income and expenses.
         </p>
+        <RecordStrip
+          items={["Chronological", "Income + expenses", "Unretouched"]}
+        />
       </div>
 
-      <TransactionList items={items} />
+      <div className="[&_ul]:rounded-none [&_ul]:shadow-none [&_p.rounded-xl]:rounded-none">
+        <TransactionList items={items} />
+      </div>
     </div>
   );
 }

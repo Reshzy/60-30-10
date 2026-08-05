@@ -31,7 +31,7 @@ export function Hero() {
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <Link
-              href="/sign-up?redirect_url=%2Fv1%2Fdashboard"
+              href="/sign-up?redirect_url=%2Fdashboard"
               className={cn(
                 buttonVariants({ size: "default" }),
                 "min-h-11 rounded-[2px] px-4 font-mono text-[10px] tracking-[0.12em] uppercase"
@@ -51,7 +51,7 @@ export function Hero() {
           </div>
 
           <RecordStrip
-            items={["60 / 30 / 10", "Preview · Print-Tech", "BUD-2026-001"]}
+            items={["60 / 30 / 10", "Print-Tech", "BUD-2026-001"]}
             className="pt-1"
           />
         </div>

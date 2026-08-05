@@ -20,14 +20,14 @@ export async function LandingFooter() {
               60-30-10
             </p>
             <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-              Print-Tech Preview · v1 · {year}
+              Print-Tech · {year}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {userId ? (
               <Link
-                href="/v1/dashboard"
+                href="/dashboard"
                 className={cn(
                   buttonVariants({ size: "sm" }),
                   "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"
@@ -38,7 +38,7 @@ export async function LandingFooter() {
             ) : (
               <>
                 <Link
-                  href="/sign-in?redirect_url=%2Fv1%2Fdashboard"
+                  href="/sign-in?redirect_url=%2Fdashboard"
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "sm" }),
                     "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"
@@ -47,7 +47,7 @@ export async function LandingFooter() {
                   Sign in
                 </Link>
                 <Link
-                  href="/sign-up?redirect_url=%2Fv1%2Fdashboard"
+                  href="/sign-up?redirect_url=%2Fdashboard"
                   className={cn(
                     buttonVariants({ size: "sm" }),
                     "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"
@@ -57,20 +57,11 @@ export async function LandingFooter() {
                 </Link>
               </>
             )}
-            <Link
-              href="/"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "sm" }),
-                "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"
-              )}
-            >
-              Classic UI
-            </Link>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-          <p>Print-Tech · V1 · End of Sheet</p>
+          <p>Print-Tech · End of Sheet</p>
           <p>Needs · Wants · Savings</p>
         </div>
       </div>

@@ -20,7 +20,7 @@ A budgeting app built around a single, easy-to-follow 60/30/10 allocation system
 
 ## Operating Context
 
-- Public landing with interactive demo calculator (live `/` and print-tech preview `/v1`)
+- Public landing with interactive demo calculator at `/`
 - Clerk auth at `/sign-in` and `/sign-up`
 - Authenticated operate flows: dashboard balances, add income, add expense by category, transaction history, allocation settings
 - Stack: Next.js App Router, Tailwind, shadcn/Base UI, Clerk, Drizzle/Postgres, GSAP micro-interactions
@@ -29,7 +29,7 @@ A budgeting app built around a single, easy-to-follow 60/30/10 allocation system
 
 - Preserve all existing functionality, routing, authentication, and business logic
 - Visual redesigns must not change product behavior or invent new features
-- Parallel design preview at `/v1/*` may coexist with the live app until a direction is chosen
+- Print-tech (v1) is the live design system; legacy `/v1/*` URLs redirect to the main routes
 - Terminology: Needs / Wants / Savings; allocations must total 100%
 
 ## Brand Commitments
@@ -42,7 +42,7 @@ A budgeting app built around a single, easy-to-follow 60/30/10 allocation system
 ## Evidence on Hand
 
 - Working app: calculator, dashboard, income/expense forms, history, settings
-- Print-tech exploration: `/v1` routes and `designs/v1/DESIGN.md`
+- Print-tech design system: `components/v1/`, `designs/v1/DESIGN.md`
 - No customer testimonials, logos, reviews, usage statistics, or third-party financial claims — do not invent any
 
 ## Product Principles

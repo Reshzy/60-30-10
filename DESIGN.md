@@ -89,9 +89,9 @@ components:
 
 60-30-10 should feel like a printed financial report on sage paper — calm, precise, and trustworthy. Typography does the heavy lifting: monumental grotesk headlines against tiny mono marginalia. Layouts use editorial grids, hairline rules, and intentional negative space instead of soft SaaS cards.
 
-Persuade surfaces (landing `/v1`) earn attention with one visual anchor and restrained motion. Operate surfaces (dashboard, forms, history) stay quiet so remaining balances and entry fields stay clear on mobile.
+Persuade surfaces (landing `/`) earn attention with one visual anchor and restrained motion. Operate surfaces (dashboard, forms, history) stay quiet so remaining balances and entry fields stay clear on mobile.
 
-**Canonical implementation today:** print-tech tokens and chrome under `[data-design="v1"]` (`/v1`, `components/v1/`, `components/v1/v1.css`). Live `/` still uses an older cream system in `app/globals.css` until the print-tech direction is promoted.
+**Canonical implementation:** print-tech tokens in `app/globals.css` and craft under `[data-design="v1"]` (`components/v1/`, `components/v1/v1.css`). Legacy `/v1/*` URLs permanently redirect to the live tree.
 
 **Key Characteristics:**
 

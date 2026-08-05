@@ -129,7 +129,7 @@ export function V1BudgetCalculator() {
 
           {isValidTotal ? (
             <Link
-              href="/sign-up?redirect_url=%2Fv1%2Fdashboard"
+              href="/sign-up?redirect_url=%2Fdashboard"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "min-h-11 w-full rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase sm:w-auto"

@@ -2,13 +2,7 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
 import { SettingsForm } from "@/components/forms/settings-form";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { FigLabel } from "@/components/v1/marginalia";
 import { getUserSettings } from "@/lib/queries";
 
 export const metadata = {
@@ -17,27 +11,33 @@ export const metadata = {
 
 export default async function SettingsPage() {
   const { userId } = await auth();
-  if (!userId) redirect("/sign-in");
+  if (!userId) redirect("/sign-in?redirect_url=/settings");
 
   const userSettings = await getUserSettings(userId);
 
   return (
     <div className="mx-auto max-w-lg space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-        <p className="text-muted-foreground">
+      <div className="space-y-3">
+        <FigLabel
+          figure="05"
+          title="Allocation Settings"
+          meta="Must total 100%"
+        />
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.04em]">
+          Settings
+        </h1>
+        <p className="text-sm text-muted-foreground">
           Customize your Needs / Wants / Savings split. Totals must equal 100%.
         </p>
       </div>
 
-      <Card className="shadow-soft border-border/70">
-        <CardHeader>
-          <CardTitle>Allocation percentages</CardTitle>
-          <CardDescription>
-            Changes recalculate your dashboard from existing income and expenses.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+      <div className="border border-border bg-card/20">
+        <div className="border-b border-border px-4 py-3 sm:px-5">
+          <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+            Allocation percentages · Recalculates dashboard
+          </p>
+        </div>
+        <div className="px-4 py-5 sm:px-5">
           <SettingsForm
             defaults={{
               needsPercent: userSettings.needsPercent,
@@ -45,8 +45,8 @@ export default async function SettingsPage() {
               savingsPercent: userSettings.savingsPercent,
             }}
           />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }
