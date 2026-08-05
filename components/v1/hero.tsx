@@ -1,37 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
 
-import { FilmRuler, MetaChip } from "@/components/v1/marginalia";
+import { FilmRuler, RecordStrip } from "@/components/v1/marginalia";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function Hero() {
-  const metaRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = metaRef.current;
-    if (!el) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.from(el.querySelectorAll("[data-v1-meta]"), {
-        opacity: 0,
-        y: 8,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: "power2.out",
-      });
-    }, el);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
       <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
@@ -75,11 +50,10 @@ export function Hero() {
             </a>
           </div>
 
-          <div ref={metaRef} className="flex flex-wrap gap-2 pt-1">
-            <MetaChip data-v1-meta label="Default split" value="60 / 30 / 10" />
-            <MetaChip data-v1-meta label="Mode" value="Preview · Print-Tech" />
-            <MetaChip data-v1-meta label="Record" value="BUD-2026-001" />
-          </div>
+          <RecordStrip
+            items={["60 / 30 / 10", "Preview · Print-Tech", "BUD-2026-001"]}
+            className="pt-1"
+          />
         </div>
 
         {/* Reserved hero slot — replace background with contour artwork later */}

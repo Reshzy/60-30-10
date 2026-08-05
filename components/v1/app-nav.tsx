@@ -47,7 +47,7 @@ export function V1AppNav() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-[2px] px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] whitespace-nowrap uppercase transition-colors",
+                  "inline-flex min-h-11 items-center rounded-[2px] px-3 font-mono text-[10px] tracking-[0.12em] whitespace-nowrap uppercase transition-colors",
                   active
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
