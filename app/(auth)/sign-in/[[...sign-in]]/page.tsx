@@ -1,11 +1,29 @@
 import { SignIn } from "@clerk/nextjs";
 
-export default function SignInPage() {
+type SignInPageProps = {
+  searchParams: Promise<{ redirect_url?: string }>;
+};
+
+function safeRedirectUrl(value: string | undefined, fallback: string) {
+  if (!value) return fallback;
+  if (!value.startsWith("/") || value.startsWith("//")) return fallback;
+  return value;
+}
+
+export default async function SignInPage({ searchParams }: SignInPageProps) {
+  const params = await searchParams;
+  const redirectUrl = safeRedirectUrl(params.redirect_url, "/dashboard");
+
   return (
     <main className="flex min-h-svh items-center justify-center bg-background px-4 py-10">
       <SignIn
-        fallbackRedirectUrl="/dashboard"
-        signUpUrl="/sign-up"
+        fallbackRedirectUrl={redirectUrl}
+        forceRedirectUrl={redirectUrl}
+        signUpUrl={
+          redirectUrl.startsWith("/v1")
+            ? `/sign-up?redirect_url=${encodeURIComponent(redirectUrl)}`
+            : "/sign-up"
+        }
         appearance={{
           elements: {
             rootBox: "mx-auto",
