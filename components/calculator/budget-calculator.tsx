@@ -13,7 +13,9 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { CountUp } from "@/components/motion/count-up";
 import { demoAllocate } from "@/lib/budget";
+import { dollarsToCents } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 function clampPercent(value: number) {
@@ -158,11 +160,8 @@ function AllocationPreview({
       <p className="text-sm text-muted-foreground">
         {label} · {percent}%
       </p>
-      <p className="mt-1 text-xl font-semibold tracking-tight tabular-nums">
-        {amount.toLocaleString("en-US", {
-          style: "currency",
-          currency: "USD",
-        })}
+      <p className="mt-1 text-xl font-semibold tracking-tight">
+        <CountUp valueCents={dollarsToCents(amount)} duration={0.55} />
       </p>
     </div>
   );
