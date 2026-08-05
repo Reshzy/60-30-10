@@ -181,3 +181,93 @@
 [data-design="v1"] [role="progressbar"] {
   border-radius: 0;
 }
+
+/* Side scroll rulers — frame the sheet */
+[data-design="v1"] .v1-scroll-rulers {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  [data-design="v1"] .v1-scroll-rulers {
+    display: block;
+  }
+}
+
+[data-design="v1"] .v1-side-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 30;
+  width: 0.875rem;
+  padding: 1.25rem 0;
+}
+
+[data-design="v1"] .v1-side-rail-left {
+  left: 0.5rem;
+}
+
+[data-design="v1"] .v1-side-rail-right {
+  right: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  [data-design="v1"] .v1-side-rail-left {
+    left: 0.875rem;
+  }
+
+  [data-design="v1"] .v1-side-rail-right {
+    right: 0.875rem;
+  }
+}
+
+[data-design="v1"] .v1-side-ticks {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+[data-design="v1"] .v1-side-rail-left .v1-side-ticks span {
+  display: block;
+  height: 1px;
+  width: 45%;
+  background: var(--border);
+}
+
+[data-design="v1"] .v1-side-rail-right .v1-side-ticks span {
+  display: block;
+  height: 1px;
+  width: 45%;
+  margin-left: auto;
+  background: var(--border);
+}
+
+[data-design="v1"] .v1-side-rail-left .v1-side-ticks span:nth-child(5n),
+[data-design="v1"] .v1-side-rail-right .v1-side-ticks span:nth-child(5n) {
+  width: 70%;
+}
+
+[data-design="v1"] .v1-side-rail-left .v1-side-ticks span:nth-child(10n),
+[data-design="v1"] .v1-side-rail-right .v1-side-ticks span:nth-child(10n) {
+  width: 100%;
+}
+
+[data-design="v1"] .v1-scroll-marker {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translate(-50%, -50%);
+}
+
+[data-design="v1"] .v1-scroll-marker-left {
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid var(--v1-ink);
+}
+
+[data-design="v1"] .v1-scroll-marker-right {
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 7px solid var(--v1-ink);
+}
