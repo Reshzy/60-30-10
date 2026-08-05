@@ -29,7 +29,12 @@ export function V1BudgetCard({
   return (
     <article
       data-stagger-item
-      className="bg-card/20 transition-colors hover:bg-card/40"
+      className="bg-card/20"
+      aria-label={
+        overspent
+          ? `${title}: overspent, ${formatCurrency(remaining)} remaining`
+          : undefined
+      }
     >
       <div className="flex items-center justify-between border-b border-border px-4 py-2 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
         <span>
@@ -39,7 +44,12 @@ export function V1BudgetCard({
       </div>
       <div className="space-y-4 px-4 py-5">
         <div>
-          <p className="font-display text-3xl font-semibold tracking-[-0.03em] tabular-nums">
+          <p
+            className={cn(
+              "font-display text-3xl font-semibold tracking-[-0.03em] tabular-nums",
+              overspent && "text-destructive"
+            )}
+          >
             <CountUp valueCents={remaining} />
           </p>
           <p

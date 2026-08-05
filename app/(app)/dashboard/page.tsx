@@ -1,12 +1,15 @@
 import { auth } from "@clerk/nextjs/server";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { V1BudgetCard } from "@/components/v1/budget-card";
 import { FigLabel, RecordStrip } from "@/components/v1/marginalia";
 import { StaggerCards } from "@/components/motion/stagger-cards";
 import { CountUp } from "@/components/motion/count-up";
+import { buttonVariants } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/money";
 import { getBudgetSummary } from "@/lib/queries";
+import { cn } from "@/lib/utils";
 
 export const metadata = {
   title: "Dashboard",
@@ -18,13 +21,57 @@ export default async function DashboardPage() {
 
   const summary = await getBudgetSummary(userId);
   const { balances } = summary;
+  const hasIncome = summary.totalIncome > 0;
+
+  if (!hasIncome) {
+    return (
+      <div className="space-y-8">
+        <div className="space-y-4">
+          <FigLabel figure="01" title="Budget Summary" meta="No income yet" />
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+            Add income to unlock boundaries
+          </h1>
+          <RecordStrip items={["Needs · Wants · Savings", "Awaiting first credit"]} />
+          <p className="max-w-[42ch] text-sm leading-relaxed text-muted-foreground text-pretty">
+            Remaining amounts appear after you record pay. Until then, the
+            ledger stays blank — not zero.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <Link
+              href="/income"
+              className={cn(
+                buttonVariants({ size: "default" }),
+                "min-h-11 rounded-[2px] px-4 font-mono text-[10px] tracking-[0.12em] uppercase"
+              )}
+            >
+              Add income
+            </Link>
+          </div>
+        </div>
+
+        <div
+          className="border border-dashed border-border bg-card/10 px-4 py-10 sm:px-6"
+          role="status"
+        >
+          <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+            Exhibits A–C · Held
+          </p>
+          <p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-muted-foreground">
+            Needs, Wants, and Savings remainings will show here once income is
+            on the books.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
       <div className="space-y-4">
         <FigLabel figure="01" title="Budget Summary" meta="Live ledger" />
         <h1 className="font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-          Dashboard
+          Remaining by bucket
         </h1>
         <RecordStrip
           items={[
@@ -44,6 +91,27 @@ export default async function DashboardPage() {
           </span>{" "}
           income
         </p>
+
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <Link
+            href="/expenses"
+            className={cn(
+              buttonVariants({ size: "default" }),
+              "min-h-11 rounded-[2px] px-4 font-mono text-[10px] tracking-[0.12em] uppercase"
+            )}
+          >
+            Log expense
+          </Link>
+          <Link
+            href="/income"
+            className={cn(
+              buttonVariants({ variant: "outline", size: "default" }),
+              "min-h-11 rounded-[2px] px-4 font-mono text-[10px] tracking-[0.12em] uppercase"
+            )}
+          >
+            Add income
+          </Link>
+        </div>
       </div>
 
       <StaggerCards className="grid divide-y divide-border border border-border md:grid-cols-3 md:divide-x md:divide-y-0">
