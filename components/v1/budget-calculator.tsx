@@ -33,15 +33,18 @@ export function V1BudgetCalculator() {
   );
 
   return (
-    <section className="mx-auto w-full max-w-6xl space-y-4 px-4 sm:px-6">
-      <FigLabel figure="01" title="Allocation Calculator" meta="Unsaved · Demo" />
+    <section
+      id="calculator"
+      className="mx-auto w-full max-w-6xl scroll-mt-8 space-y-4 px-4 sm:px-6"
+    >
+      <FigLabel figure="02" title="Allocation Calculator" meta="Unsaved · Demo" />
 
       <div className="border border-border bg-card/30">
         <div className="border-b border-border px-4 py-4 sm:px-6">
           <h2 className="font-display text-xl font-semibold tracking-[-0.03em] sm:text-2xl">
             Try the calculator
           </h2>
-          <p className="mt-1 max-w-xl text-sm text-muted-foreground">
+          <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
             Enter income and adjust the split. Nothing is saved until you start
             tracking.
           </p>
@@ -62,40 +65,49 @@ export function V1BudgetCalculator() {
               value={income}
               onChange={(event) => setIncome(event.target.value)}
               className="h-11 rounded-[2px] border-border bg-background text-base tabular-nums"
+              autoComplete="off"
             />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <PercentField
-              id="v1-needs"
-              label="Needs"
-              value={needs}
-              onChange={setNeeds}
-            />
-            <PercentField
-              id="v1-wants"
-              label="Wants"
-              value={wants}
-              onChange={setWants}
-            />
-            <PercentField
-              id="v1-savings"
-              label="Savings"
-              value={savings}
-              onChange={setSavings}
-            />
-          </div>
+          <fieldset className="space-y-4">
+            <legend className="sr-only">Allocation percentages</legend>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <PercentField
+                id="v1-needs"
+                label="Needs"
+                value={needs}
+                onChange={setNeeds}
+              />
+              <PercentField
+                id="v1-wants"
+                label="Wants"
+                value={wants}
+                onChange={setWants}
+              />
+              <PercentField
+                id="v1-savings"
+                label="Savings"
+                value={savings}
+                onChange={setSavings}
+              />
+            </div>
+          </fieldset>
 
           <p
             className={cn(
               "font-mono text-xs tracking-wide",
               isValidTotal ? "text-muted-foreground" : "text-destructive"
             )}
+            role="status"
+            aria-live="polite"
           >
             Total: {total}%{isValidTotal ? "" : " — must equal 100%"}
           </p>
 
-          <div className="grid gap-0 border border-border sm:grid-cols-3">
+          <div
+            className="grid gap-0 border border-border sm:grid-cols-3"
+            aria-label="Allocation preview"
+          >
             <AllocationPreview
               label="Needs"
               percent={needs}
@@ -115,15 +127,28 @@ export function V1BudgetCalculator() {
             />
           </div>
 
-          <Link
-            href="/sign-up?redirect_url=%2Fv1%2Fdashboard"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "w-full rounded-[2px] font-mono text-xs tracking-[0.12em] uppercase sm:w-auto"
-            )}
-          >
-            Start Tracking
-          </Link>
+          {isValidTotal ? (
+            <Link
+              href="/sign-up?redirect_url=%2Fv1%2Fdashboard"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "min-h-11 w-full rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase sm:w-auto"
+              )}
+            >
+              Start Tracking
+            </Link>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "min-h-11 w-full rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase sm:w-auto"
+              )}
+            >
+              Start Tracking
+            </button>
+          )}
         </div>
       </div>
     </section>
@@ -156,7 +181,7 @@ function PercentField({
         max={100}
         value={value}
         onChange={(event) => onChange(clampPercent(Number(event.target.value)))}
-        className="rounded-[2px] border-border bg-background tabular-nums"
+        className="h-11 rounded-[2px] border-border bg-background tabular-nums"
       />
     </div>
   );

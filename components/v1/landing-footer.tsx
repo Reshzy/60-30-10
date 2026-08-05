@@ -10,7 +10,7 @@ export async function LandingFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6">
+    <footer id="footer" className="mx-auto w-full max-w-6xl scroll-mt-8 px-4 pb-12 sm:px-6">
       <FilmRuler className="mb-6" />
 
       <div className="flex flex-col gap-6 border-t border-border pt-6">
@@ -30,7 +30,7 @@ export async function LandingFooter() {
                 href="/v1/dashboard"
                 className={cn(
                   buttonVariants({ size: "sm" }),
-                  "rounded-[2px] font-mono text-xs tracking-wide"
+                  "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"
                 )}
               >
                 Dashboard
@@ -41,7 +41,7 @@ export async function LandingFooter() {
                   href="/sign-in?redirect_url=%2Fv1%2Fdashboard"
                   className={cn(
                     buttonVariants({ variant: "ghost", size: "sm" }),
-                    "rounded-[2px] font-mono text-xs tracking-wide"
+                    "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"
                   )}
                 >
                   Sign in
@@ -50,7 +50,7 @@ export async function LandingFooter() {
                   href="/sign-up?redirect_url=%2Fv1%2Fdashboard"
                   className={cn(
                     buttonVariants({ size: "sm" }),
-                    "rounded-[2px] font-mono text-xs tracking-wide"
+                    "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"
                   )}
                 >
                   Start Tracking
@@ -61,7 +61,7 @@ export async function LandingFooter() {
               href="/"
               className={cn(
                 buttonVariants({ variant: "outline", size: "sm" }),
-                "rounded-[2px] font-mono text-xs tracking-wide"
+                "min-h-9 rounded-[2px] font-mono text-[10px] tracking-[0.12em] uppercase"
               )}
             >
               Classic UI

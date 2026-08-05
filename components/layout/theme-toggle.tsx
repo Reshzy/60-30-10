@@ -18,7 +18,10 @@ export function ThemeToggle() {
     return (
       <button
         type="button"
-        className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }))}
+        className={cn(
+          buttonVariants({ variant: "ghost", size: "icon-sm" }),
+          "min-h-9 min-w-9"
+        )}
         aria-label="Toggle theme"
         disabled
       >
@@ -33,6 +36,7 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon-sm"
+      className="min-h-9 min-w-9"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-05T06:56:00.000Z",
+  "title": "Design System: 60-30-10",
+  "extensions": {
+    "colorMeta": {
+      "sage-paper": {
+        "role": "neutral",
+        "displayName": "Sage Paper",
+        "canonical": "oklch(0.92 0.018 130)"
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Paper Deep",
+        "canonical": "oklch(0.86 0.022 130)"
+      },
+      "forest-ink": {
+        "role": "neutral",
+        "displayName": "Forest Ink",
+        "canonical": "oklch(0.22 0.035 150)"
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(0.42 0.03 150)"
+      },
+      "orange-accent": {
+        "role": "primary",
+        "displayName": "Ledger Orange",
+        "canonical": "oklch(0.65 0.19 45)"
+      },
+      "orange-on-accent": {
+        "role": "primary",
+        "displayName": "On Accent",
+        "canonical": "oklch(0.99 0.01 80)"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.22 0.035 150 / 0.18)"
+      },
+      "destructive": {
+        "role": "destructive",
+        "displayName": "Alert Red",
+        "canonical": "oklch(0.55 0.2 25)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headlines only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Operate page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Supporting copy; prefer ≤65ch measure."
+      },
+      "label": {
+        "displayName": "Label / Meta",
+        "purpose": "FIG labels, nav, timestamps, CTA micro type."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "scroll-marker",
+        "value": "top 80ms linear",
+        "purpose": "Side-ruler triangle follows scroll; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "stagger-enter",
+        "value": "gsap power2.out ~0.55s stagger 0.08s",
+        "purpose": "Dashboard exhibits and history rows."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ledger Orange CTA for Start Tracking and primary actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Start Tracking</button>",
+      "css": ".ds-btn-primary{background:oklch(0.65 0.19 45);color:oklch(0.99 0.01 80);border:none;border-radius:2px;padding:8px 12px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:background .15s ease}.ds-btn-primary:hover{background:oklch(0.6 0.19 45)}.ds-btn-primary:focus-visible{outline:2px solid oklch(0.65 0.19 45);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet secondary action (Sign in).",
+      "html": "<button type=\"button\" class=\"ds-btn-ghost\">Sign in</button>",
+      "css": ".ds-btn-ghost{background:transparent;color:oklch(0.42 0.03 150);border:none;border-radius:2px;padding:8px 12px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:0.08em;cursor:pointer}.ds-btn-ghost:hover{background:oklch(0.88 0.016 130);color:oklch(0.22 0.035 150)}.ds-btn-ghost:focus-visible{outline:2px solid oklch(0.65 0.19 45);outline-offset:2px}"
+    },
+    {
+      "name": "Report Panel",
+      "kind": "card",
+      "refersTo": "report-panel",
+      "description": "Hairline-framed interactive section (calculator, forms).",
+      "html": "<div class=\"ds-report\"><div class=\"ds-report-head\">Income · Amount required</div><div class=\"ds-report-body\">Panel content</div></div>",
+      "css": ".ds-report{border:1px solid oklch(0.22 0.035 150 / 0.18);background:oklch(0.94 0.014 130 / 0.3);border-radius:0}.ds-report-head{border-bottom:1px solid oklch(0.22 0.035 150 / 0.18);padding:12px 16px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.42 0.03 150)}.ds-report-body{padding:20px 16px;color:oklch(0.22 0.035 150);font-family:Manrope,ui-sans-serif,sans-serif;font-size:14px}"
+    },
+    {
+      "name": "FIG Label",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Technical figure caption used as section punctuation.",
+      "html": "<div class=\"ds-fig\"><span class=\"ds-fig-mark\">▸</span> FIG. 01 — Allocation Calculator<span class=\"ds-fig-meta\">Unsaved · Demo</span></div>",
+      "css": ".ds-fig{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;border-bottom:1px solid oklch(0.22 0.035 150 / 0.18);padding-bottom:8px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.42 0.03 150)}.ds-fig-mark{color:oklch(0.65 0.19 45);margin-right:6px}.ds-fig-meta{color:oklch(0.42 0.03 150)}"
+    },
+    {
+      "name": "Nav Active",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "Active operate-nav pill with orange fill.",
+      "html": "<a class=\"ds-nav-active\" href=\"#\">Dashboard</a>",
+      "css": ".ds-nav-active{display:inline-block;background:oklch(0.65 0.19 45);color:oklch(0.99 0.01 80);border-radius:2px;padding:6px 12px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Hairline field with tabular money values.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Monthly income</span><input class=\"ds-input\" value=\"5000\" /></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px}.ds-field-label{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.42 0.03 150)}.ds-input{height:44px;border:1px solid oklch(0.22 0.035 150 / 0.22);border-radius:2px;background:oklch(0.92 0.018 130);padding:0 12px;font-size:16px;font-variant-numeric:tabular-nums;color:oklch(0.22 0.035 150)}.ds-input:focus-visible{outline:2px solid oklch(0.65 0.19 45);outline-offset:1px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Financial Survey Sheet",
+    "overview": "60-30-10 should feel like a printed financial report on sage paper — calm, precise, and trustworthy. Monumental grotesk headlines contrast with tiny mono marginalia. Hairline rules and editorial grids replace soft SaaS cards. Orange is the sole accent and stays rare. Canonical craft lives under [data-design=v1] until promoted to the live tree.",
+    "keyCharacteristics": [
+      "Sage paper + forest ink + Ledger Orange",
+      "Extreme type hierarchy",
+      "Flat elevation / hairlines",
+      "Near-sharp corners (~2px)",
+      "Technical marginalia and rulers",
+      "Mobile-first, WCAG-conscious"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Orange on ≤~10% of any screen — CTAs, active nav, progress, critical highlights only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Field Rule",
+        "body": "Surfaces stay in the sage/paper family; avoid floating pure-white cards.",
+        "section": "colors"
+      },
+      {
+        "name": "The Extreme Scale Rule",
+        "body": "Prefer monumental vs micro type; avoid muddy mid-sizes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "No frosted glass or floating card lift; mastheads are opaque paper with a hairline.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep orange rare and intentional.",
+      "Do use hairline dividers, FIG/meta mono, and tabular currency.",
+      "Do design mobile-first with accessible contrast and keyboard focus.",
+      "Do honor prefers-reduced-motion.",
+      "Do preserve functionality, routes, auth, and business logic when restyling."
+    ],
+    "donts": [
+      "Don't invent testimonials, stats, reviews, or financial outcome claims.",
+      "Don't use purple gradients, glassmorphism, glossy blobs, or stock photos.",
+      "Don't target soft cream + heavy shadow generic SaaS cards.",
+      "Don't round everything or use multi-layer shadows for hierarchy.",
+      "Don't flood pages with orange or colorful feature-card grids."
+    ]
+  }
+}
