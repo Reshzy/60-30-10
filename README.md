@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 60-30-10
 
-## Getting Started
+Minimal personal finance app based on the **60/30/10** budgeting rule. Guests can try a live calculator; signed-in users track income, expenses, and remaining balances.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS v4 + shadcn/ui
+- Clerk authentication
+- Supabase PostgreSQL + Drizzle ORM
+- React Hook Form + Zod
+- GSAP (subtle micro-interactions)
+
+## Setup
+
+### 1. Install
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Environment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local` and fill in values:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.example .env.local
+```
 
-## Learn More
+| Variable | Where to get it |
+|----------|-----------------|
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` | [Clerk Dashboard](https://dashboard.clerk.com) → API Keys |
+| `DATABASE_URL` | Supabase → Project Settings → Database → Connection string (URI) |
 
-To learn more about Next.js, take a look at the following resources:
+In the Clerk dashboard, set sign-in/sign-up URLs to `/sign-in` and `/sign-up`, and after-auth redirects to `/dashboard`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3. Database
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Apply the Drizzle migration to your Supabase Postgres database:
 
-## Deploy on Vercel
+```bash
+pnpm db:migrate
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Or push the schema directly during local setup:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm db:push
+```
+
+### 4. Run
+
+```bash
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Scripts
+
+| Script | Description |
+|--------|-------------|
+| `pnpm dev` | Start development server |
+| `pnpm build` | Production build |
+| `pnpm lint` | ESLint |
+| `pnpm db:generate` | Generate migrations from schema |
+| `pnpm db:migrate` | Run migrations |
+| `pnpm db:push` | Push schema to database |
+| `pnpm db:studio` | Open Drizzle Studio |
+
+## App routes
+
+| Route | Access |
+|-------|--------|
+| `/` | Public landing + calculator |
+| `/sign-in`, `/sign-up` | Clerk auth |
+| `/dashboard` | Budget cards (allocated / spent / remaining) |
+| `/income` | Add income |
+| `/expenses` | Add expense by category |
+| `/history` | Chronological transactions |
+| `/settings` | Edit allocation % (must total 100) |
+
+## Budget model
+
+- Money is stored as **integer cents**
+- Allocations are derived: `totalIncome × percent / 100`
+- Spent is the sum of expenses per category (`needs` \| `wants` \| `savings`)
+- Remaining can go negative when overspent
