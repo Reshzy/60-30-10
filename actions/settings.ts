@@ -7,7 +7,7 @@ import { db } from "@/db";
 import { settings } from "@/db/schema";
 import { requireUserId } from "@/lib/auth";
 import { ensureUserSettings } from "@/lib/queries";
-import { currencySchema, settingsSchema } from "@/lib/validations";
+import { currencySchema, pageTransitionSchema, settingsSchema } from "@/lib/validations";
 
 import type { ActionResult } from "./income";
 
@@ -80,5 +80,45 @@ export async function updatePreferredCurrency(
     return { success: true };
   } catch {
     return { success: false, error: "Could not save currency. Try again." };
+  }
+}
+
+export async function updatePageTransition(
+  input: unknown
+): Promise<ActionResult> {
+  try {
+    const userId = await requireUserId();
+    const parsed = pageTransitionSchema.safeParse(input);
+
+    if (!parsed.success) {
+      return {
+        success: false,
+        error: parsed.error.issues[0]?.message ?? "Invalid page transition",
+      };
+    }
+
+    await ensureUserSettings(userId);
+
+    await db
+      .update(settings)
+      .set({
+        pageTransition: parsed.data.transition,
+        updatedAt: new Date(),
+      })
+      .where(eq(settings.userId, userId));
+
+    revalidatePath("/dashboard");
+    revalidatePath("/settings");
+    revalidatePath("/income");
+    revalidatePath("/expenses");
+    revalidatePath("/history");
+    revalidatePath("/converter");
+
+    return { success: true };
+  } catch {
+    return {
+      success: false,
+      error: "Could not save page transition. Try again.",
+    };
   }
 }

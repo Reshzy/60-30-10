@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { SUPPORTED_CURRENCY_CODES } from "@/lib/currency";
+import { PAGE_TRANSITION_IDS } from "@/lib/page-transitions";
 
 export const expenseCategories = ["needs", "wants", "savings"] as const;
 
@@ -71,7 +72,14 @@ export const currencySchema = z.object({
   }),
 });
 
+export const pageTransitionSchema = z.object({
+  transition: z.enum(PAGE_TRANSITION_IDS, {
+    error: "Select a page transition",
+  }),
+});
+
 export type IncomeInput = z.infer<typeof incomeSchema>;
 export type ExpenseInput = z.infer<typeof expenseSchema>;
 export type SettingsInput = z.infer<typeof settingsSchema>;
 export type CurrencyInput = z.infer<typeof currencySchema>;
+export type PageTransitionInput = z.infer<typeof pageTransitionSchema>;

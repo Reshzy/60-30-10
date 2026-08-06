@@ -44,6 +44,7 @@ export const settings = pgTable("settings", {
   wantsPercent: integer("wants_percent").notNull().default(30),
   savingsPercent: integer("savings_percent").notNull().default(10),
   preferredCurrency: text("preferred_currency").notNull().default("USD"),
+  pageTransition: text("page_transition").notNull().default("fade"),
   updatedAt: timestamp("updated_at", { withTimezone: true })
     .defaultNow()
     .notNull(),

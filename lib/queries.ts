@@ -27,6 +27,7 @@ export async function ensureUserSettings(userId: string) {
       wantsPercent: 30,
       savingsPercent: 10,
       preferredCurrency: "USD",
+      pageTransition: "fade",
     })
     .onConflictDoNothing()
     .returning();
