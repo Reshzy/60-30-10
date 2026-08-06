@@ -1,63 +1,15 @@
-/* Print-Tech Paper tokens — active when [data-design="v1"] is on the document */
+/* Print-Tech craft layer — semantic colors come from globals.css themes.
+   [data-design="v1"] only wires v1 extras to the active theme tokens. */
 
 [data-design="v1"] {
-  --background: oklch(0.92 0.018 130);
-  --foreground: oklch(0.22 0.035 150);
-  --card: oklch(0.94 0.014 130);
-  --card-foreground: oklch(0.22 0.035 150);
-  --popover: oklch(0.94 0.014 130);
-  --popover-foreground: oklch(0.22 0.035 150);
-  --primary: oklch(0.65 0.19 45);
-  --primary-foreground: oklch(0.99 0.01 80);
-  --secondary: oklch(0.88 0.02 130);
-  --secondary-foreground: oklch(0.28 0.03 150);
-  --muted: oklch(0.88 0.016 130);
-  --muted-foreground: oklch(0.42 0.03 150);
-  --accent: oklch(0.88 0.02 130);
-  --accent-foreground: oklch(0.28 0.03 150);
-  --destructive: oklch(0.55 0.2 25);
-  --border: oklch(0.22 0.035 150 / 0.18);
-  --input: oklch(0.22 0.035 150 / 0.22);
-  --ring: oklch(0.65 0.19 45);
-  --chart-1: oklch(0.65 0.19 45);
-  --chart-2: oklch(0.4 0.03 150);
-  --chart-3: oklch(0.5 0.025 150);
-  --chart-4: oklch(0.35 0.03 150);
-  --chart-5: oklch(0.28 0.03 150);
   --radius: 0.125rem;
   --shadow-soft: none;
-  --v1-ink: oklch(0.22 0.035 150);
-  --v1-paper: oklch(0.92 0.018 130);
-  --v1-paper-deep: oklch(0.86 0.022 130);
+  --v1-ink: var(--foreground);
+  --v1-paper: var(--background);
+  --v1-paper-deep: var(--muted);
   --font-heading: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   background-color: var(--background);
   color: var(--foreground);
-}
-
-.dark [data-design="v1"] {
-  --background: oklch(0.2 0.03 150);
-  --foreground: oklch(0.93 0.015 130);
-  --card: oklch(0.24 0.03 150);
-  --card-foreground: oklch(0.93 0.015 130);
-  --popover: oklch(0.24 0.03 150);
-  --popover-foreground: oklch(0.93 0.015 130);
-  --primary: oklch(0.72 0.17 50);
-  --primary-foreground: oklch(0.18 0.02 50);
-  --secondary: oklch(0.28 0.03 150);
-  --secondary-foreground: oklch(0.93 0.015 130);
-  --muted: oklch(0.28 0.03 150);
-  --muted-foreground: oklch(0.72 0.02 130);
-  --accent: oklch(0.28 0.03 150);
-  --accent-foreground: oklch(0.93 0.015 130);
-  --destructive: oklch(0.7 0.18 25);
-  --border: oklch(0.93 0.015 130 / 0.16);
-  --input: oklch(0.93 0.015 130 / 0.2);
-  --ring: oklch(0.72 0.17 50);
-  --chart-1: oklch(0.72 0.17 50);
-  --v1-ink: oklch(0.93 0.015 130);
-  --v1-paper: oklch(0.2 0.03 150);
-  --v1-paper-deep: oklch(0.26 0.03 150);
-  --shadow-soft: none;
 }
 
 [data-design="v1"] .font-display {
@@ -71,68 +23,33 @@
     radial-gradient(
       ellipse 70% 55% at 50% 58%,
       transparent 42%,
-      oklch(0.22 0.035 150 / 0.08) 43%,
+      color-mix(in oklch, var(--foreground) 8%, transparent) 43%,
       transparent 44%
     ),
     radial-gradient(
       ellipse 55% 42% at 50% 58%,
       transparent 48%,
-      oklch(0.22 0.035 150 / 0.1) 49%,
+      color-mix(in oklch, var(--foreground) 10%, transparent) 49%,
       transparent 50%
     ),
     radial-gradient(
       ellipse 38% 28% at 50% 58%,
       transparent 46%,
-      oklch(0.22 0.035 150 / 0.12) 47%,
+      color-mix(in oklch, var(--foreground) 12%, transparent) 47%,
       transparent 48%
     ),
     radial-gradient(
       ellipse 22% 16% at 50% 58%,
       transparent 40%,
-      oklch(0.22 0.035 150 / 0.14) 41%,
+      color-mix(in oklch, var(--foreground) 14%, transparent) 41%,
       transparent 42%
     ),
     repeating-linear-gradient(
       0deg,
       transparent,
       transparent 11px,
-      oklch(0.22 0.035 150 / 0.04) 11px,
-      oklch(0.22 0.035 150 / 0.04) 12px
-    );
-}
-
-.dark [data-design="v1"] .v1-contour-placeholder {
-  background-image:
-    radial-gradient(
-      ellipse 70% 55% at 50% 58%,
-      transparent 42%,
-      oklch(0.93 0.015 130 / 0.1) 43%,
-      transparent 44%
-    ),
-    radial-gradient(
-      ellipse 55% 42% at 50% 58%,
-      transparent 48%,
-      oklch(0.93 0.015 130 / 0.12) 49%,
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse 38% 28% at 50% 58%,
-      transparent 46%,
-      oklch(0.93 0.015 130 / 0.14) 47%,
-      transparent 48%
-    ),
-    radial-gradient(
-      ellipse 22% 16% at 50% 58%,
-      transparent 40%,
-      oklch(0.93 0.015 130 / 0.16) 41%,
-      transparent 42%
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 11px,
-      oklch(0.93 0.015 130 / 0.05) 11px,
-      oklch(0.93 0.015 130 / 0.05) 12px
+      color-mix(in oklch, var(--foreground) 4%, transparent) 11px,
+      color-mix(in oklch, var(--foreground) 4%, transparent) 12px
     );
 }
 

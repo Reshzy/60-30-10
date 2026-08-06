@@ -9,8 +9,15 @@ import { cn } from "@/lib/utils";
 
 const emptySubscribe = () => () => {};
 
+function isDarkTheme(theme: string | undefined, resolved: string | undefined) {
+  if (theme === "ink" || theme === "carbon") return true;
+  if (theme === "sage" || theme === "fog") return false;
+  // system / legacy light|dark
+  return resolved === "dark" || resolved === "ink" || resolved === "carbon";
+}
+
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   // Native button: Base UI strips `disabled` during SSR (hydration mismatch).
@@ -30,17 +37,17 @@ export function ThemeToggle() {
     );
   }
 
-  const isDark = resolvedTheme === "dark";
+  const dark = isDarkTheme(theme, resolvedTheme);
 
   return (
     <Button
       variant="ghost"
       size="icon-sm"
       className="min-h-9 min-w-9"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      aria-label={dark ? "Switch to Sage theme" : "Switch to Ink theme"}
+      onClick={() => setTheme(dark ? "sage" : "ink")}
     >
-      {isDark ? <Sun /> : <Moon />}
+      {dark ? <Sun /> : <Moon />}
     </Button>
   );
 }

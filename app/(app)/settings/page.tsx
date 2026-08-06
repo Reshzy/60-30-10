@@ -4,7 +4,12 @@ import { redirect } from "next/navigation";
 import { CurrencySettingsForm } from "@/components/forms/currency-settings-form";
 import { PageTransitionSettingsForm } from "@/components/forms/page-transition-settings-form";
 import { SettingsForm } from "@/components/forms/settings-form";
+import { ThemeSettingsForm } from "@/components/forms/theme-settings-form";
 import { OperatePageHeader } from "@/components/v1/operate-page-header";
+import {
+  SettingsBento,
+  SettingsBentoCell,
+} from "@/components/v1/settings-bento";
 import { getUserSettings } from "@/lib/queries";
 
 export const metadata = {
@@ -18,22 +23,21 @@ export default async function SettingsPage() {
   const userSettings = await getUserSettings(userId);
 
   return (
-    <div className="mx-auto max-w-lg space-y-6">
+    <div className="mx-auto max-w-5xl space-y-8">
       <OperatePageHeader
         figure="05"
         figTitle="Preferences"
-        figMeta="Must total 100%"
+        figMeta="Bento"
         title="Settings"
-        description="Change your Needs / Wants / Savings split first — then display currency and page motion."
+        description="Tune allocation, theme, currency, and motion. Allocation changes money — everything else is display."
       />
 
-      <div className="border border-border bg-card/20">
-        <div className="border-b border-border px-4 py-3 sm:px-5">
-          <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-            Allocation · Must total 100%
-          </p>
-        </div>
-        <div className="px-4 py-5 sm:px-5">
+      <SettingsBento>
+        <SettingsBentoCell
+          title="Allocation"
+          meta="Must total 100%"
+          className="sm:col-span-2 lg:col-span-4 lg:row-span-2"
+        >
           <SettingsForm
             defaults={{
               needsPercent: userSettings.needsPercent,
@@ -41,30 +45,34 @@ export default async function SettingsPage() {
               savingsPercent: userSettings.savingsPercent,
             }}
           />
-        </div>
-      </div>
+        </SettingsBentoCell>
 
-      <div className="border border-border bg-card/20">
-        <div className="border-b border-border px-4 py-3 sm:px-5">
-          <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-            Display currency · Live conversion
-          </p>
-        </div>
-        <div className="px-4 py-5 sm:px-5">
-          <CurrencySettingsForm defaultCurrency={userSettings.preferredCurrency} />
-        </div>
-      </div>
+        <SettingsBentoCell
+          title="Theme"
+          meta="Appearance"
+          className="lg:col-span-2"
+        >
+          <ThemeSettingsForm />
+        </SettingsBentoCell>
 
-      <div className="border border-border bg-card/20">
-        <div className="border-b border-border px-4 py-3 sm:px-5">
-          <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-            Page motion · Optional
-          </p>
-        </div>
-        <div className="px-4 py-5 sm:px-5">
+        <SettingsBentoCell
+          title="Currency"
+          meta="Live conversion"
+          className="lg:col-span-2"
+        >
+          <CurrencySettingsForm
+            defaultCurrency={userSettings.preferredCurrency}
+          />
+        </SettingsBentoCell>
+
+        <SettingsBentoCell
+          title="Page motion"
+          meta="Optional"
+          className="sm:col-span-2 lg:col-span-6"
+        >
           <PageTransitionSettingsForm />
-        </div>
-      </div>
+        </SettingsBentoCell>
+      </SettingsBento>
     </div>
   );
 }

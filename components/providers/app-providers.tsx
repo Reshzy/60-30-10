@@ -6,6 +6,7 @@ import { ThemeProvider } from "next-themes";
 import { CurrencyProvider } from "@/components/providers/currency-provider";
 import { Toaster } from "@/components/ui/sonner";
 import type { ExchangeRates } from "@/lib/currency";
+import { APP_THEME_CLASS_MAP, APP_THEME_IDS } from "@/lib/themes";
 
 export function AppProviders({
   initialRates,
@@ -22,6 +23,8 @@ export function AppProviders({
         attribute="class"
         defaultTheme="system"
         enableSystem
+        themes={[...APP_THEME_IDS]}
+        value={APP_THEME_CLASS_MAP}
         disableTransitionOnChange
       >
         <CurrencyProvider

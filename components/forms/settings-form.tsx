@@ -57,7 +57,7 @@ export function SettingsForm({ defaults }: SettingsFormProps) {
       }}
       className="space-y-5"
     >
-      <FieldGroup>
+      <FieldGroup className="sm:grid sm:grid-cols-3 sm:gap-4">
         <Field data-invalid={!!form.formState.errors.needsPercent}>
           <FieldLabel htmlFor="needs-percent">Needs %</FieldLabel>
           <Input
@@ -65,7 +65,8 @@ export function SettingsForm({ defaults }: SettingsFormProps) {
             type="number"
             min={0}
             max={100}
-            className="tabular-nums"
+            inputMode="numeric"
+            className="min-h-11 tabular-nums"
             aria-invalid={!!form.formState.errors.needsPercent}
             {...form.register("needsPercent", { valueAsNumber: true })}
           />
@@ -79,7 +80,8 @@ export function SettingsForm({ defaults }: SettingsFormProps) {
             type="number"
             min={0}
             max={100}
-            className="tabular-nums"
+            inputMode="numeric"
+            className="min-h-11 tabular-nums"
             aria-invalid={!!form.formState.errors.wantsPercent}
             {...form.register("wantsPercent", { valueAsNumber: true })}
           />
@@ -93,7 +95,8 @@ export function SettingsForm({ defaults }: SettingsFormProps) {
             type="number"
             min={0}
             max={100}
-            className="tabular-nums"
+            inputMode="numeric"
+            className="min-h-11 tabular-nums"
             aria-invalid={!!form.formState.errors.savingsPercent}
             {...form.register("savingsPercent", { valueAsNumber: true })}
           />
