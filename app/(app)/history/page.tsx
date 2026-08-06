@@ -37,10 +37,11 @@ export default async function HistoryPage() {
           History
         </h1>
         <p className="text-sm text-muted-foreground">
-          Chronological list of income and expenses.
+          Chronological list of income and expenses. Amounts follow your
+          selected currency.
         </p>
         <RecordStrip
-          items={["Chronological", "Income + expenses", "Unretouched"]}
+          items={["Chronological", "Income + expenses", "Live currency"]}
         />
       </div>
 

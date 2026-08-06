@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { useEffect, useRef } from "react";
 
+import { CountUp } from "@/components/motion/count-up";
 import { useCurrency } from "@/components/providers/currency-provider";
 import type { ExpenseCategory } from "@/db/schema";
 import { cn } from "@/lib/utils";
@@ -46,7 +47,7 @@ export function TransactionList({
   variant?: "full" | "compact";
   emptyMessage?: string;
 }) {
-  const { format } = useCurrency();
+  const { currency } = useCurrency();
   const listRef = useRef<HTMLUListElement>(null);
   const showActions = variant === "full";
 
@@ -67,7 +68,7 @@ export function TransactionList({
     }, el);
 
     return () => ctx.revert();
-  }, [items]);
+  }, [items, currency]);
 
   if (items.length === 0) {
     return (
@@ -113,7 +114,11 @@ export function TransactionList({
               )}
             >
               {item.type === "income" ? "+" : "−"}
-              {format(item.amount)}
+              <CountUp
+                key={currency}
+                valueCents={item.amount}
+                duration={0.55}
+              />
             </p>
             {showActions ? <EntryRowActions item={item} /> : null}
           </div>

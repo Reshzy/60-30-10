@@ -18,13 +18,20 @@ export function CountUp({
   className,
   duration = 0.8,
 }: CountUpProps) {
-  const { format } = useCurrency();
+  const { format, currency } = useCurrency();
   const ref = useRef<HTMLSpanElement>(null);
   const previous = useRef(0);
+  const previousCurrency = useRef(currency);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    // Currency switch: restart from 0 so the newly converted amount counts up.
+    if (previousCurrency.current !== currency) {
+      previous.current = 0;
+      previousCurrency.current = currency;
+    }
 
     const state = { value: previous.current };
 
@@ -42,7 +49,7 @@ export function CountUp({
     return () => {
       tween.kill();
     };
-  }, [valueCents, duration, format]);
+  }, [valueCents, duration, format, currency]);
 
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>
