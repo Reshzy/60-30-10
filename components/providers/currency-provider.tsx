@@ -33,7 +33,14 @@ export function CurrencyProvider({
   children: React.ReactNode;
 }) {
   const [currency, setCurrency] = useState(initialCurrency);
+  const [prevInitialCurrency, setPrevInitialCurrency] = useState(initialCurrency);
   const rates = initialRates.rates;
+
+  // Keep client state aligned when the server passes a new preference (SSR + refresh).
+  if (initialCurrency !== prevInitialCurrency) {
+    setPrevInitialCurrency(initialCurrency);
+    setCurrency(initialCurrency);
+  }
 
   const format = useCallback(
     (usdCents: number) => formatConvertedCurrency(usdCents, currency, rates),

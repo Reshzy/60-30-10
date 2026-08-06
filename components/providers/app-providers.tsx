@@ -9,9 +9,11 @@ import type { ExchangeRates } from "@/lib/currency";
 
 export function AppProviders({
   initialRates,
+  initialCurrency,
   children,
 }: {
   initialRates: ExchangeRates;
+  initialCurrency?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -22,7 +24,10 @@ export function AppProviders({
         enableSystem
         disableTransitionOnChange
       >
-        <CurrencyProvider initialRates={initialRates}>
+        <CurrencyProvider
+          initialRates={initialRates}
+          initialCurrency={initialCurrency}
+        >
           {children}
           <Toaster position="top-center" richColors closeButton />
         </CurrencyProvider>

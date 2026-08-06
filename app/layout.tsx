@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { auth } from "@clerk/nextjs/server";
 import { Geist_Mono, Manrope, Space_Grotesk } from "next/font/google";
 
 import { AppProviders } from "@/components/providers/app-providers";
-import { getExchangeRates } from "@/lib/currency";
+import { DEFAULT_CURRENCY, getExchangeRates } from "@/lib/currency";
+import { ensureUserSettings } from "@/lib/queries";
 
 import "@/components/v1/v1.css";
 import "./globals.css";
@@ -37,7 +39,16 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialRates = await getExchangeRates();
+  const [{ userId }, initialRates] = await Promise.all([
+    auth(),
+    getExchangeRates(),
+  ]);
+
+  let initialCurrency = DEFAULT_CURRENCY;
+  if (userId) {
+    const settings = await ensureUserSettings(userId);
+    initialCurrency = settings.preferredCurrency;
+  }
 
   return (
     <html
@@ -49,7 +60,12 @@ export default async function RootLayout({
         data-design="v1"
         className="flex min-h-full flex-col bg-background font-sans text-foreground"
       >
-        <AppProviders initialRates={initialRates}>{children}</AppProviders>
+        <AppProviders
+          initialRates={initialRates}
+          initialCurrency={initialCurrency}
+        >
+          {children}
+        </AppProviders>
       </body>
     </html>
   );
