@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { SUPPORTED_CURRENCY_CODES } from "@/lib/currency";
+
 export const expenseCategories = ["needs", "wants", "savings"] as const;
 
 const dateStringSchema = z
@@ -63,6 +65,13 @@ export const settingsSchema = z
     }
   );
 
+export const currencySchema = z.object({
+  currency: z.enum(SUPPORTED_CURRENCY_CODES, {
+    error: "Select a currency",
+  }),
+});
+
 export type IncomeInput = z.infer<typeof incomeSchema>;
 export type ExpenseInput = z.infer<typeof expenseSchema>;
 export type SettingsInput = z.infer<typeof settingsSchema>;
+export type CurrencyInput = z.infer<typeof currencySchema>;

@@ -3,8 +3,8 @@
 import { gsap } from "gsap";
 import { useEffect, useRef } from "react";
 
+import { useCurrency } from "@/components/providers/currency-provider";
 import type { ExpenseCategory } from "@/db/schema";
-import { formatCurrency } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 import { EntryRowActions } from "./entry-row-actions";
@@ -46,6 +46,7 @@ export function TransactionList({
   variant?: "full" | "compact";
   emptyMessage?: string;
 }) {
+  const { format } = useCurrency();
   const listRef = useRef<HTMLUListElement>(null);
   const showActions = variant === "full";
 
@@ -112,7 +113,7 @@ export function TransactionList({
               )}
             >
               {item.type === "income" ? "+" : "−"}
-              {formatCurrency(item.amount)}
+              {format(item.amount)}
             </p>
             {showActions ? <EntryRowActions item={item} /> : null}
           </div>

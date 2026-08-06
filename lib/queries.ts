@@ -26,6 +26,7 @@ export async function ensureUserSettings(userId: string) {
       needsPercent: 60,
       wantsPercent: 30,
       savingsPercent: 10,
+      preferredCurrency: "USD",
     })
     .onConflictDoNothing()
     .returning();

@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const pageLinks = [
   { href: "#explain", label: "Method" },
   { href: "#calculator", label: "Calculator" },
+  { href: "#converter", label: "Converter" },
   { href: "#footer", label: "Colophon" },
 ] as const;
 

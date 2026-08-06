@@ -2,7 +2,7 @@
 
 import { AnimatedProgress } from "@/components/motion/animated-progress";
 import { CountUp } from "@/components/motion/count-up";
-import { formatCurrency } from "@/lib/money";
+import { useCurrency } from "@/components/providers/currency-provider";
 import { cn } from "@/lib/utils";
 
 type V1BudgetCardProps = {
@@ -22,6 +22,7 @@ export function V1BudgetCard({
   remaining,
   index,
 }: V1BudgetCardProps) {
+  const { format } = useCurrency();
   const progress =
     allocated > 0 ? Math.min(100, (spent / allocated) * 100) : spent > 0 ? 100 : 0;
   const overspent = remaining < 0;
@@ -32,7 +33,7 @@ export function V1BudgetCard({
       className="bg-card/20"
       aria-label={
         overspent
-          ? `${title}: overspent, ${formatCurrency(remaining)} remaining`
+          ? `${title}: overspent, ${format(remaining)} remaining`
           : undefined
       }
     >
@@ -74,13 +75,13 @@ export function V1BudgetCard({
           <div>
             <dt className="text-muted-foreground">Allocated</dt>
             <dd className="mt-1 text-sm font-medium tracking-normal text-foreground normal-case tabular-nums">
-              {formatCurrency(allocated)}
+              {format(allocated)}
             </dd>
           </div>
           <div>
             <dt className="text-muted-foreground">Spent</dt>
             <dd className="mt-1 text-sm font-medium tracking-normal text-foreground normal-case tabular-nums">
-              {formatCurrency(spent)}
+              {format(spent)}
             </dd>
           </div>
         </dl>

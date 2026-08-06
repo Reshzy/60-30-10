@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Manrope, Space_Grotesk } from "next/font/google";
 
 import { AppProviders } from "@/components/providers/app-providers";
+import { getExchangeRates } from "@/lib/currency";
 
 import "@/components/v1/v1.css";
 import "./globals.css";
@@ -31,11 +32,13 @@ export const metadata: Metadata = {
     "A minimal personal finance app based on the 60/30/10 budgeting rule.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialRates = await getExchangeRates();
+
   return (
     <html
       lang="en"
@@ -46,7 +49,7 @@ export default function RootLayout({
         data-design="v1"
         className="flex min-h-full flex-col bg-background font-sans text-foreground"
       >
-        <AppProviders>{children}</AppProviders>
+        <AppProviders initialRates={initialRates}>{children}</AppProviders>
       </body>
     </html>
   );

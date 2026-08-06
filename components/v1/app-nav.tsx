@@ -12,6 +12,7 @@ const links = [
   { href: "/income", label: "Income" },
   { href: "/expenses", label: "Expenses" },
   { href: "/history", label: "History" },
+  { href: "/converter", label: "Converter" },
   { href: "/settings", label: "Settings" },
 ] as const;
 

@@ -35,7 +35,7 @@ export function RecordStrip({
   items,
   className,
 }: {
-  items: string[];
+  items: ReactNode[];
   className?: string;
 }) {
   return (
@@ -46,7 +46,7 @@ export function RecordStrip({
       )}
     >
       {items.map((item, index) => (
-        <span key={item} className="inline-flex items-center gap-4">
+        <span key={index} className="inline-flex items-center gap-4">
           {index > 0 ? (
             <span className="hidden text-border sm:inline" aria-hidden>
               ·

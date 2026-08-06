@@ -11,7 +11,8 @@ import {
   YAxis,
 } from "recharts";
 
-import { centsToDollars, formatCurrency } from "@/lib/money";
+import { useCurrency } from "@/components/providers/currency-provider";
+import { formatMajorUnits } from "@/lib/currency";
 
 export type CategoryChartDatum = {
   title: string;
@@ -24,10 +25,12 @@ function ChartTooltip({
   active,
   payload,
   label,
+  currency,
 }: {
   active?: boolean;
   payload?: { name: string; value: number }[];
   label?: string;
+  currency: string;
 }) {
   if (!active || !payload?.length) return null;
 
@@ -36,7 +39,7 @@ function ChartTooltip({
       <p className="mb-1 text-muted-foreground">{label}</p>
       {payload.map((entry) => (
         <p key={entry.name} className="tabular-nums normal-case">
-          {entry.name}: {formatCurrency(Math.round(entry.value * 100))}
+          {entry.name}: {formatMajorUnits(entry.value, currency)}
         </p>
       ))}
     </div>
@@ -44,10 +47,11 @@ function ChartTooltip({
 }
 
 export function CategoryChart({ data }: { data: CategoryChartDatum[] }) {
+  const { currency, convert } = useCurrency();
   const chartData = data.map((d) => ({
     name: d.title,
-    Allocated: centsToDollars(d.allocated),
-    Spent: centsToDollars(d.spent),
+    Allocated: convert(d.allocated),
+    Spent: convert(d.spent),
     overspent: d.overspent,
   }));
 
@@ -58,6 +62,13 @@ export function CategoryChart({ data }: { data: CategoryChartDatum[] }) {
     textTransform: "uppercase" as const,
     letterSpacing: "0.08em",
   };
+
+  const axisFormatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    notation: "compact",
+    maximumFractionDigits: 1,
+  });
 
   return (
     <div className="h-56 w-full sm:h-64">
@@ -75,7 +86,7 @@ export function CategoryChart({ data }: { data: CategoryChartDatum[] }) {
           />
           <XAxis
             type="number"
-            tickFormatter={(value: number) => `$${value}`}
+            tickFormatter={(value: number) => axisFormatter.format(value)}
             tick={tickStyle}
             axisLine={{ stroke: "var(--border)" }}
             tickLine={false}
@@ -90,7 +101,7 @@ export function CategoryChart({ data }: { data: CategoryChartDatum[] }) {
           />
           <Tooltip
             cursor={{ fill: "var(--muted)", opacity: 0.4 }}
-            content={<ChartTooltip />}
+            content={<ChartTooltip currency={currency} />}
           />
           <Bar
             dataKey="Allocated"

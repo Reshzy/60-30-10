@@ -2,13 +2,15 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTransition } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 
 import { createExpense, updateExpense } from "@/actions/expenses";
+import { useCurrency } from "@/components/providers/currency-provider";
 import { Button } from "@/components/ui/button";
 import {
   Field,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -21,6 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { dollarsToCents } from "@/lib/money";
 import { getTodayDateString } from "@/lib/date";
 import { expenseSchema, type ExpenseInput } from "@/lib/validations";
 
@@ -41,6 +44,7 @@ export function ExpenseForm({
 }: ExpenseFormProps) {
   const [pending, startTransition] = useTransition();
   const isEdit = mode === "edit";
+  const { currency, format } = useCurrency();
 
   const form = useForm<ExpenseInput>({
     resolver: zodResolver(expenseSchema),
@@ -51,6 +55,10 @@ export function ExpenseForm({
       date: defaultValues?.date ?? getTodayDateString(),
     },
   });
+
+  const watchedAmount = useWatch({ control: form.control, name: "amount" });
+  const showConvertedHint =
+    currency !== "USD" && Number.isFinite(watchedAmount) && watchedAmount > 0;
 
   function onSubmit(values: ExpenseInput) {
     startTransition(async () => {
@@ -99,6 +107,12 @@ export function ExpenseForm({
             aria-invalid={!!form.formState.errors.amount}
             {...form.register("amount", { valueAsNumber: true })}
           />
+          {showConvertedHint ? (
+            <FieldDescription>
+              ≈ {format(dollarsToCents(watchedAmount))} · amounts are entered
+              and stored in USD
+            </FieldDescription>
+          ) : null}
           <FieldError errors={[form.formState.errors.amount]} />
         </Field>
 

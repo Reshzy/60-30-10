@@ -23,12 +23,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { formatCurrency } from "@/lib/money";
+import { useCurrency } from "@/components/providers/currency-provider";
 
 import { EditEntryDialog } from "./edit-entry-dialog";
 import type { HistoryItem } from "./transaction-list";
 
 export function EntryRowActions({ item }: { item: HistoryItem }) {
+  const { format } = useCurrency();
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -86,7 +87,7 @@ export function EntryRowActions({ item }: { item: HistoryItem }) {
               Delete this {item.type === "income" ? "income" : "expense"}?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {item.label} · {formatCurrency(item.amount)}. This can&apos;t be
+              {item.label} · {format(item.amount)}. This can&apos;t be
               undone.
             </AlertDialogDescription>
           </AlertDialogHeader>

@@ -1,4 +1,5 @@
 import { Hero } from "@/components/v1/hero";
+import { CurrencyConverter } from "@/components/v1/currency-converter";
 import { LandingFooter } from "@/components/v1/landing-footer";
 import { LandingHeader } from "@/components/v1/landing-header";
 import { V1BudgetCalculator } from "@/components/v1/budget-calculator";
@@ -38,6 +39,8 @@ export default function LandingPage() {
         </section>
 
         <V1BudgetCalculator />
+
+        <CurrencyConverter figure="03" />
       </main>
 
       <LandingFooter />

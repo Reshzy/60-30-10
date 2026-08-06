@@ -5,13 +5,13 @@ import { redirect } from "next/navigation";
 import { CategoryChart } from "@/components/dashboard/category-chart";
 import { MonthNav } from "@/components/dashboard/month-nav";
 import { RecentActivity } from "@/components/dashboard/recent-activity";
+import { Money } from "@/components/money";
 import { V1BudgetCard } from "@/components/v1/budget-card";
 import { FigLabel, RecordStrip } from "@/components/v1/marginalia";
 import { StaggerCards } from "@/components/motion/stagger-cards";
 import { CountUp } from "@/components/motion/count-up";
 import { buttonVariants } from "@/components/ui/button";
 import { formatMonthLabel, isCurrentMonth, normalizeMonthParam } from "@/lib/date";
-import { formatCurrency } from "@/lib/money";
 import { getBudgetSummary, getHistory, hasAnyActivity } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -116,7 +116,9 @@ export default async function DashboardPage({
         </h1>
         <RecordStrip
           items={[
-            `Income ${formatCurrency(summary.totalIncome)}`,
+            <>
+              Income <Money cents={summary.totalIncome} />
+            </>,
             `Needs ${balances.needs.percent}% · Wants ${balances.wants.percent}% · Savings ${balances.savings.percent}%`,
           ]}
         />
@@ -127,7 +129,7 @@ export default async function DashboardPage({
           </span>
           {" of "}
           <span className="text-foreground tabular-nums">
-            {formatCurrency(summary.totalIncome)}
+            <Money cents={summary.totalIncome} />
           </span>{" "}
           income
         </p>

@@ -3,10 +3,11 @@
 import { gsap } from "gsap";
 import { useEffect, useRef } from "react";
 
-import { formatCurrency } from "@/lib/money";
+import { useCurrency } from "@/components/providers/currency-provider";
 import { cn } from "@/lib/utils";
 
 type CountUpProps = {
+  /** Amount in USD cents — the canonical stored unit. Formatted in the site's display currency. */
   valueCents: number;
   className?: string;
   duration?: number;
@@ -17,6 +18,7 @@ export function CountUp({
   className,
   duration = 0.8,
 }: CountUpProps) {
+  const { format } = useCurrency();
   const ref = useRef<HTMLSpanElement>(null);
   const previous = useRef(0);
 
@@ -31,7 +33,7 @@ export function CountUp({
       duration,
       ease: "power2.out",
       onUpdate: () => {
-        el.textContent = formatCurrency(Math.round(state.value));
+        el.textContent = format(Math.round(state.value));
       },
     });
 
@@ -40,11 +42,11 @@ export function CountUp({
     return () => {
       tween.kill();
     };
-  }, [valueCents, duration]);
+  }, [valueCents, duration, format]);
 
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>
-      {formatCurrency(valueCents)}
+      {format(valueCents)}
     </span>
   );
 }
