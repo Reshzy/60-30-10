@@ -7,6 +7,7 @@ import { MonthNav } from "@/components/dashboard/month-nav";
 import { RecentActivity } from "@/components/dashboard/recent-activity";
 import { V1BudgetCard } from "@/components/v1/budget-card";
 import { FigLabel, RecordStrip } from "@/components/v1/marginalia";
+import { OperatePageHeader } from "@/components/v1/operate-page-header";
 import { StaggerCards } from "@/components/motion/stagger-cards";
 import { CountUp } from "@/components/motion/count-up";
 import { buttonVariants } from "@/components/ui/button";
@@ -48,27 +49,23 @@ export default async function DashboardPage({
   if (!hasIncomeThisMonth) {
     return (
       <div className="space-y-8">
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <FigLabel
-              figure="01"
-              title="Budget Summary"
-              meta={everHadActivity ? "No income this month" : "No income yet"}
-            />
-            <MonthNav month={month} />
-          </div>
-          <h1 className="font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-            {isCurrentMonth(month)
+        <OperatePageHeader
+          figure="01"
+          figTitle="Budget Summary"
+          figMeta={everHadActivity ? "No income this month" : "No income yet"}
+          title={
+            isCurrentMonth(month)
               ? "Add income to unlock boundaries"
-              : `No income recorded for ${formatMonthLabel(month)}`}
-          </h1>
-          <RecordStrip items={["Needs · Wants · Savings"]} />
-          <p className="max-w-[42ch] text-sm leading-relaxed text-muted-foreground text-pretty">
-            {everHadActivity
+              : `No income recorded for ${formatMonthLabel(month)}`
+          }
+          description={
+            everHadActivity
               ? "This period is empty. Use the arrows above to browse other months, or add income below to open this one."
-              : "Remaining amounts appear after you record pay. Until then, the ledger stays blank — not zero."}
-          </p>
-
+              : "Remaining amounts appear after you record pay. Until then, the ledger stays blank — not zero."
+          }
+          actions={<MonthNav month={month} />}
+        >
+          <RecordStrip items={["Needs · Wants · Savings"]} />
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <Link
               href={monthPath("/income", month)}
@@ -80,7 +77,7 @@ export default async function DashboardPage({
               Add income
             </Link>
           </div>
-        </div>
+        </OperatePageHeader>
 
         <div
           className="border border-dashed border-border bg-card/10 px-4 py-10 sm:px-6"
@@ -113,14 +110,12 @@ export default async function DashboardPage({
 
   return (
     <div className="space-y-8">
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <FigLabel figure="01" title="Budget Summary" />
-          <MonthNav month={month} />
-        </div>
-        <h1 className="font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-          Remaining by bucket
-        </h1>
+      <OperatePageHeader
+        figure="01"
+        figTitle="Budget Summary"
+        title="Remaining by bucket"
+        actions={<MonthNav month={month} />}
+      >
         <RecordStrip
           items={[
             <>
@@ -161,7 +156,7 @@ export default async function DashboardPage({
             Add income
           </Link>
         </div>
-      </div>
+      </OperatePageHeader>
 
       <StaggerCards className="grid divide-y divide-border border border-border md:grid-cols-3 md:divide-x md:divide-y-0">
         <V1BudgetCard

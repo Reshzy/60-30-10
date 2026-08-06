@@ -5,11 +5,13 @@ import { MonthNav } from "@/components/dashboard/month-nav";
 import { ExpenseForm } from "@/components/forms/expense-form";
 import { TransactionList } from "@/components/history/transaction-list";
 import { FigLabel } from "@/components/v1/marginalia";
+import { OperatePageHeader } from "@/components/v1/operate-page-header";
 import { RemainingStrip } from "@/components/v1/remaining-strip";
 import {
   formatMonthLabel,
   getDefaultDateForMonth,
   isCurrentMonth,
+  monthPath,
   normalizeMonthParam,
 } from "@/lib/date";
 import { getBudgetSummary, getExpenseHistory } from "@/lib/queries";
@@ -39,21 +41,20 @@ export default async function ExpensesPage({ searchParams }: ExpensesPageProps) 
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <FigLabel figure="03" title="Expense Entry" meta="Debit" />
-          <MonthNav month={month} basePath="/expenses" />
-        </div>
-        <h1 className="font-display text-3xl font-semibold tracking-[-0.04em]">
-          Add expense
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {isCurrentMonth(month)
+      <OperatePageHeader
+        figure="03"
+        figTitle="Expense Entry"
+        figMeta="Debit"
+        title="Add expense"
+        description={
+          isCurrentMonth(month)
             ? "Check what’s left, then log against Needs, Wants, or Savings."
-            : `Logging for ${formatMonthLabel(month)}. Remainings reflect that period.`}
-        </p>
+            : `Logging for ${formatMonthLabel(month)}. Remainings reflect that period.`
+        }
+        actions={<MonthNav month={month} basePath="/expenses" />}
+      >
         <RemainingStrip balances={summary.balances} empty={!hasIncome} />
-      </div>
+      </OperatePageHeader>
 
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="border border-border bg-card/20">
@@ -63,7 +64,11 @@ export default async function ExpensesPage({ searchParams }: ExpensesPageProps) 
             </p>
           </div>
           <div className="px-4 py-5 sm:px-5">
-            <ExpenseForm defaultValues={{ date: defaultDate }} />
+            <ExpenseForm
+              defaultValues={{ date: defaultDate }}
+              dashboardHref={monthPath("/dashboard", month)}
+              historyHref={monthPath("/history", month)}
+            />
           </div>
         </div>
 

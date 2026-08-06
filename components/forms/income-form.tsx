@@ -1,11 +1,13 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { createIncome, updateIncome } from "@/actions/income";
+import { EntryFollowUp } from "@/components/forms/entry-follow-up";
 import { useCurrency } from "@/components/providers/currency-provider";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,6 +32,8 @@ type IncomeFormProps = {
   defaultValues?: Partial<IncomeInput>;
   onSuccess?: () => void;
   onCancel?: () => void;
+  dashboardHref?: string;
+  historyHref?: string;
 };
 
 export function IncomeForm({
@@ -38,20 +42,25 @@ export function IncomeForm({
   defaultValues,
   onSuccess,
   onCancel,
+  dashboardHref = "/dashboard",
+  historyHref = "/history",
 }: IncomeFormProps) {
+  const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [justSaved, setJustSaved] = useState(false);
   const isEdit = mode === "edit";
   const { currency, rates } = useCurrency();
   const symbol =
     SUPPORTED_CURRENCIES.find((c) => c.code === currency)?.symbol ?? currency;
   const zeroDecimal = ZERO_DECIMAL_CURRENCIES.has(currency);
+  const resetDate = defaultValues?.date ?? getTodayDateString();
 
   const form = useForm<IncomeInput>({
     resolver: zodResolver(incomeSchema),
     defaultValues: {
       amount: defaultValues?.amount ?? (undefined as unknown as number),
       source: defaultValues?.source ?? "",
-      date: defaultValues?.date ?? getTodayDateString(),
+      date: resetDate,
     },
   });
 
@@ -79,8 +88,10 @@ export function IncomeForm({
         form.reset({
           amount: undefined as unknown as number,
           source: "",
-          date: getTodayDateString(),
+          date: resetDate,
         });
+        setJustSaved(true);
+        router.refresh();
       }
     });
   }
@@ -158,6 +169,13 @@ export function IncomeForm({
           </Button>
         ) : null}
       </div>
+
+      {!isEdit && justSaved ? (
+        <EntryFollowUp
+          dashboardHref={dashboardHref}
+          historyHref={historyHref}
+        />
+      ) : null}
     </form>
   );
 }

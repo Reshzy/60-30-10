@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { MonthNav } from "@/components/dashboard/month-nav";
 import { TransactionList } from "@/components/history/transaction-list";
-import { FigLabel, RecordStrip } from "@/components/v1/marginalia";
+import { OperatePageHeader } from "@/components/v1/operate-page-header";
 import { formatMonthLabel, normalizeMonthParam } from "@/lib/date";
 import { getHistory } from "@/lib/queries";
 
@@ -34,38 +34,20 @@ export default async function HistoryPage({ searchParams }: HistoryPageProps) {
   }));
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <FigLabel
-            figure="04"
-            title="Transaction Ledger"
-            meta={`${items.length} rows`}
-          />
-          <MonthNav month={month} basePath="/history" />
-        </div>
-        <h1 className="font-display text-3xl font-semibold tracking-[-0.04em]">
-          History
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Income and expenses for {formatMonthLabel(month)}. Amounts follow your
-          selected currency.
-        </p>
-        <RecordStrip
-          items={[
-            formatMonthLabel(month),
-            "Income + expenses",
-            "Live currency",
-          ]}
-        />
-      </div>
+    <div className="mx-auto max-w-3xl space-y-8">
+      <OperatePageHeader
+        figure="04"
+        figTitle="Transaction Ledger"
+        figMeta={`${items.length} rows`}
+        title="History"
+        description={`Income and expenses for ${formatMonthLabel(month)}. Amounts follow your selected currency.`}
+        actions={<MonthNav month={month} basePath="/history" />}
+      />
 
-      <div className="[&_ul]:rounded-none [&_ul]:shadow-none [&_p.rounded-xl]:rounded-none">
-        <TransactionList
-          items={items}
-          emptyMessage={`No transactions in ${formatMonthLabel(month)}.`}
-        />
-      </div>
+      <TransactionList
+        items={items}
+        emptyMessage={`No transactions in ${formatMonthLabel(month)}.`}
+      />
     </div>
   );
 }

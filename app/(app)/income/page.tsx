@@ -5,11 +5,13 @@ import { MonthNav } from "@/components/dashboard/month-nav";
 import { IncomeForm } from "@/components/forms/income-form";
 import { TransactionList } from "@/components/history/transaction-list";
 import { FigLabel } from "@/components/v1/marginalia";
+import { OperatePageHeader } from "@/components/v1/operate-page-header";
 import { RemainingStrip } from "@/components/v1/remaining-strip";
 import {
   formatMonthLabel,
   getDefaultDateForMonth,
   isCurrentMonth,
+  monthPath,
   normalizeMonthParam,
 } from "@/lib/date";
 import { getBudgetSummary, getIncomeHistory } from "@/lib/queries";
@@ -39,21 +41,20 @@ export default async function IncomePage({ searchParams }: IncomePageProps) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <FigLabel figure="02" title="Income Entry" meta="Credit" />
-          <MonthNav month={month} basePath="/income" />
-        </div>
-        <h1 className="font-display text-3xl font-semibold tracking-[-0.04em]">
-          Add income
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          {isCurrentMonth(month)
+      <OperatePageHeader
+        figure="02"
+        figTitle="Income Entry"
+        figMeta="Credit"
+        title="Add income"
+        description={
+          isCurrentMonth(month)
             ? "Pay is split by your allocation. Remainings below update after you save."
-            : `Logging for ${formatMonthLabel(month)}. Split uses that period’s income.`}
-        </p>
+            : `Logging for ${formatMonthLabel(month)}. Split uses that period’s income.`
+        }
+        actions={<MonthNav month={month} basePath="/income" />}
+      >
         <RemainingStrip balances={summary.balances} empty={!hasIncome} />
-      </div>
+      </OperatePageHeader>
 
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="border border-border bg-card/20">
@@ -63,7 +64,11 @@ export default async function IncomePage({ searchParams }: IncomePageProps) {
             </p>
           </div>
           <div className="px-4 py-5 sm:px-5">
-            <IncomeForm defaultValues={{ date: defaultDate }} />
+            <IncomeForm
+              defaultValues={{ date: defaultDate }}
+              dashboardHref={monthPath("/dashboard", month)}
+              historyHref={monthPath("/history", month)}
+            />
           </div>
         </div>
 

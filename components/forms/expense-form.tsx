@@ -1,11 +1,13 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { createExpense, updateExpense } from "@/actions/expenses";
+import { EntryFollowUp } from "@/components/forms/entry-follow-up";
 import { useCurrency } from "@/components/providers/currency-provider";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,6 +39,9 @@ type ExpenseFormProps = {
   defaultValues?: Partial<ExpenseInput>;
   onSuccess?: () => void;
   onCancel?: () => void;
+  /** Month-aware hrefs for post-create follow-up (create mode only). */
+  dashboardHref?: string;
+  historyHref?: string;
 };
 
 export function ExpenseForm({
@@ -45,13 +50,18 @@ export function ExpenseForm({
   defaultValues,
   onSuccess,
   onCancel,
+  dashboardHref = "/dashboard",
+  historyHref = "/history",
 }: ExpenseFormProps) {
+  const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [justSaved, setJustSaved] = useState(false);
   const isEdit = mode === "edit";
   const { currency, rates } = useCurrency();
   const symbol =
     SUPPORTED_CURRENCIES.find((c) => c.code === currency)?.symbol ?? currency;
   const zeroDecimal = ZERO_DECIMAL_CURRENCIES.has(currency);
+  const resetDate = defaultValues?.date ?? getTodayDateString();
 
   const form = useForm<ExpenseInput>({
     resolver: zodResolver(expenseSchema),
@@ -59,7 +69,7 @@ export function ExpenseForm({
       amount: defaultValues?.amount ?? (undefined as unknown as number),
       category: defaultValues?.category ?? "needs",
       description: defaultValues?.description ?? "",
-      date: defaultValues?.date ?? getTodayDateString(),
+      date: resetDate,
     },
   });
 
@@ -88,8 +98,10 @@ export function ExpenseForm({
           amount: undefined as unknown as number,
           category: "needs",
           description: "",
-          date: getTodayDateString(),
+          date: resetDate,
         });
+        setJustSaved(true);
+        router.refresh();
       }
     });
   }
@@ -197,6 +209,13 @@ export function ExpenseForm({
           </Button>
         ) : null}
       </div>
+
+      {!isEdit && justSaved ? (
+        <EntryFollowUp
+          dashboardHref={dashboardHref}
+          historyHref={historyHref}
+        />
+      ) : null}
     </form>
   );
 }
