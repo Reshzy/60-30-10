@@ -15,8 +15,14 @@ export default async function HistoryPage() {
 
   const rows = await getHistory(userId);
   const items = rows.map((row) => ({
-    ...row,
-    createdAt: row.createdAt.toISOString(),
+    id: row.id,
+    type: row.type,
+    amount: row.amount,
+    label: row.label,
+    category: row.category,
+    date: row.date,
+    source: row.source,
+    description: row.description,
   }));
 
   return (

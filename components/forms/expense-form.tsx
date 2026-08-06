@@ -5,7 +5,7 @@ import { useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import { createExpense } from "@/actions/expenses";
+import { createExpense, updateExpense } from "@/actions/expenses";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -21,34 +21,60 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { getTodayDateString } from "@/lib/date";
 import { expenseSchema, type ExpenseInput } from "@/lib/validations";
 
-export function ExpenseForm() {
+type ExpenseFormProps = {
+  mode?: "create" | "edit";
+  expenseId?: string;
+  defaultValues?: Partial<ExpenseInput>;
+  onSuccess?: () => void;
+  onCancel?: () => void;
+};
+
+export function ExpenseForm({
+  mode = "create",
+  expenseId,
+  defaultValues,
+  onSuccess,
+  onCancel,
+}: ExpenseFormProps) {
   const [pending, startTransition] = useTransition();
+  const isEdit = mode === "edit";
 
   const form = useForm<ExpenseInput>({
     resolver: zodResolver(expenseSchema),
     defaultValues: {
-      amount: undefined as unknown as number,
-      category: "needs",
-      description: "",
+      amount: defaultValues?.amount ?? (undefined as unknown as number),
+      category: defaultValues?.category ?? "needs",
+      description: defaultValues?.description ?? "",
+      date: defaultValues?.date ?? getTodayDateString(),
     },
   });
 
   function onSubmit(values: ExpenseInput) {
     startTransition(async () => {
-      const result = await createExpense(values);
+      const result = isEdit
+        ? await updateExpense(expenseId!, values)
+        : await createExpense(values);
+
       if (!result.success) {
         toast.error(result.error);
         return;
       }
 
-      toast.success("Expense added");
-      form.reset({
-        amount: undefined as unknown as number,
-        category: "needs",
-        description: "",
-      });
+      toast.success(isEdit ? "Expense updated" : "Expense added");
+
+      if (isEdit) {
+        onSuccess?.();
+      } else {
+        form.reset({
+          amount: undefined as unknown as number,
+          category: "needs",
+          description: "",
+          date: getTodayDateString(),
+        });
+      }
     });
   }
 
@@ -116,11 +142,35 @@ export function ExpenseForm() {
           />
           <FieldError errors={[form.formState.errors.description]} />
         </Field>
+
+        <Field data-invalid={!!form.formState.errors.date}>
+          <FieldLabel htmlFor="expense-date">Date</FieldLabel>
+          <Input
+            id="expense-date"
+            type="date"
+            className="tabular-nums"
+            aria-invalid={!!form.formState.errors.date}
+            {...form.register("date")}
+          />
+          <FieldError errors={[form.formState.errors.date]} />
+        </Field>
       </FieldGroup>
 
-      <Button type="submit" disabled={pending} className="w-full sm:w-auto">
-        {pending ? "Adding…" : "Add expense"}
-      </Button>
+      <div className="flex items-center gap-2">
+        <Button type="submit" disabled={pending} className="w-full sm:w-auto">
+          {pending ? "Saving…" : isEdit ? "Save changes" : "Add expense"}
+        </Button>
+        {isEdit && onCancel ? (
+          <Button
+            type="button"
+            variant="outline"
+            disabled={pending}
+            onClick={onCancel}
+          >
+            Cancel
+          </Button>
+        ) : null}
+      </div>
     </form>
   );
 }

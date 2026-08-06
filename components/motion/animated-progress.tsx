@@ -9,12 +9,14 @@ type AnimatedProgressProps = {
   value: number;
   className?: string;
   barClassName?: string;
+  "aria-label"?: string;
 };
 
 export function AnimatedProgress({
   value,
   className,
   barClassName,
+  "aria-label": ariaLabel,
 }: AnimatedProgressProps) {
   const barRef = useRef<HTMLDivElement>(null);
   const clamped = Math.min(100, Math.max(0, value));
@@ -41,6 +43,7 @@ export function AnimatedProgress({
         className
       )}
       role="progressbar"
+      aria-label={ariaLabel}
       aria-valuenow={Math.round(clamped)}
       aria-valuemin={0}
       aria-valuemax={100}

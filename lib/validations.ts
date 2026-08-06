@@ -2,6 +2,10 @@ import { z } from "zod";
 
 export const expenseCategories = ["needs", "wants", "savings"] as const;
 
+const dateStringSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Enter a valid date");
+
 export const incomeSchema = z.object({
   amount: z
     .number({ error: "Amount is required" })
@@ -13,6 +17,7 @@ export const incomeSchema = z.object({
     .max(120, "Source is too long")
     .optional()
     .or(z.literal("")),
+  date: dateStringSchema,
 });
 
 export const expenseSchema = z.object({
@@ -28,6 +33,7 @@ export const expenseSchema = z.object({
     .trim()
     .min(1, "Description is required")
     .max(200, "Description is too long"),
+  date: dateStringSchema,
 });
 
 export const settingsSchema = z

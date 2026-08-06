@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -10,7 +10,7 @@ export function FigLabel({
 }: {
   figure: string;
   title: string;
-  meta?: string;
+  meta?: ReactNode;
   className?: string;
 }) {
   return (

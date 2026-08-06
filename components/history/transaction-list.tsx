@@ -7,13 +7,19 @@ import type { ExpenseCategory } from "@/db/schema";
 import { formatCurrency } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
+import { EntryRowActions } from "./entry-row-actions";
+
 export type HistoryItem = {
   id: string;
   type: "income" | "expense";
   amount: number;
   label: string;
   category: ExpenseCategory | null;
-  createdAt: string;
+  date: string;
+  /** Raw income source, used to prefill the edit form. */
+  source?: string | null;
+  /** Raw expense description, used to prefill the edit form. */
+  description?: string;
 };
 
 const categoryLabel: Record<ExpenseCategory, string> = {
@@ -22,8 +28,26 @@ const categoryLabel: Record<ExpenseCategory, string> = {
   savings: "Savings",
 };
 
-export function TransactionList({ items }: { items: HistoryItem[] }) {
+function formatEntryDate(date: string) {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+export function TransactionList({
+  items,
+  variant = "full",
+  emptyMessage = "No transactions yet. Add income or an expense to get started.",
+}: {
+  items: HistoryItem[];
+  variant?: "full" | "compact";
+  emptyMessage?: string;
+}) {
   const listRef = useRef<HTMLUListElement>(null);
+  const showActions = variant === "full";
 
   useEffect(() => {
     const el = listRef.current;
@@ -47,18 +71,24 @@ export function TransactionList({ items }: { items: HistoryItem[] }) {
   if (items.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-        No transactions yet. Add income or an expense to get started.
+        {emptyMessage}
       </p>
     );
   }
 
   return (
-    <ul ref={listRef} className="divide-y divide-border rounded-xl border border-border/70 bg-card shadow-soft">
+    <ul
+      ref={listRef}
+      className="divide-y divide-border rounded-xl border border-border/70 bg-card shadow-soft"
+    >
       {items.map((item) => (
         <li
           key={`${item.type}-${item.id}`}
           data-history-item
-          className="flex items-start justify-between gap-4 px-4 py-3.5 sm:px-5"
+          className={cn(
+            "flex items-start justify-between gap-3 px-4 py-3.5 sm:px-5",
+            variant === "compact" && "py-2.5"
+          )}
         >
           <div className="min-w-0">
             <p className="truncate font-medium">{item.label}</p>
@@ -69,24 +99,23 @@ export function TransactionList({ items }: { items: HistoryItem[] }) {
                   ? categoryLabel[item.category]
                   : "Expense"}
               {" · "}
-              {new Date(item.createdAt).toLocaleString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-                hour: "numeric",
-                minute: "2-digit",
-              })}
+              {formatEntryDate(item.date)}
             </p>
           </div>
-          <p
-            className={cn(
-              "shrink-0 font-medium tabular-nums",
-              item.type === "income" ? "text-foreground" : "text-muted-foreground"
-            )}
-          >
-            {item.type === "income" ? "+" : "−"}
-            {formatCurrency(item.amount)}
-          </p>
+          <div className="flex shrink-0 items-center gap-1">
+            <p
+              className={cn(
+                "font-medium tabular-nums",
+                item.type === "income"
+                  ? "text-foreground"
+                  : "text-muted-foreground"
+              )}
+            >
+              {item.type === "income" ? "+" : "−"}
+              {formatCurrency(item.amount)}
+            </p>
+            {showActions ? <EntryRowActions item={item} /> : null}
+          </div>
         </li>
       ))}
     </ul>

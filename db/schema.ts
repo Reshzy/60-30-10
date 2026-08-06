@@ -1,4 +1,5 @@
 import {
+  date,
   integer,
   pgEnum,
   pgTable,
@@ -18,6 +19,7 @@ export const incomes = pgTable("incomes", {
   userId: text("user_id").notNull(),
   amount: integer("amount").notNull(),
   source: text("source"),
+  date: date("date", { mode: "string" }).defaultNow().notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),
@@ -29,6 +31,7 @@ export const expenses = pgTable("expenses", {
   amount: integer("amount").notNull(),
   category: expenseCategoryEnum("category").notNull(),
   description: text("description").notNull(),
+  date: date("date", { mode: "string" }).defaultNow().notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),

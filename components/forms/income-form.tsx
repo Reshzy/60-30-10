@@ -5,7 +5,7 @@ import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import { createIncome } from "@/actions/income";
+import { createIncome, updateIncome } from "@/actions/income";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -14,29 +14,58 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { getTodayDateString } from "@/lib/date";
 import { incomeSchema, type IncomeInput } from "@/lib/validations";
 
-export function IncomeForm() {
+type IncomeFormProps = {
+  mode?: "create" | "edit";
+  incomeId?: string;
+  defaultValues?: Partial<IncomeInput>;
+  onSuccess?: () => void;
+  onCancel?: () => void;
+};
+
+export function IncomeForm({
+  mode = "create",
+  incomeId,
+  defaultValues,
+  onSuccess,
+  onCancel,
+}: IncomeFormProps) {
   const [pending, startTransition] = useTransition();
+  const isEdit = mode === "edit";
 
   const form = useForm<IncomeInput>({
     resolver: zodResolver(incomeSchema),
     defaultValues: {
-      amount: undefined as unknown as number,
-      source: "",
+      amount: defaultValues?.amount ?? (undefined as unknown as number),
+      source: defaultValues?.source ?? "",
+      date: defaultValues?.date ?? getTodayDateString(),
     },
   });
 
   function onSubmit(values: IncomeInput) {
     startTransition(async () => {
-      const result = await createIncome(values);
+      const result = isEdit
+        ? await updateIncome(incomeId!, values)
+        : await createIncome(values);
+
       if (!result.success) {
         toast.error(result.error);
         return;
       }
 
-      toast.success("Income added");
-      form.reset({ amount: undefined as unknown as number, source: "" });
+      toast.success(isEdit ? "Income updated" : "Income added");
+
+      if (isEdit) {
+        onSuccess?.();
+      } else {
+        form.reset({
+          amount: undefined as unknown as number,
+          source: "",
+          date: getTodayDateString(),
+        });
+      }
     });
   }
 
@@ -74,11 +103,35 @@ export function IncomeForm() {
           />
           <FieldError errors={[form.formState.errors.source]} />
         </Field>
+
+        <Field data-invalid={!!form.formState.errors.date}>
+          <FieldLabel htmlFor="income-date">Date</FieldLabel>
+          <Input
+            id="income-date"
+            type="date"
+            className="tabular-nums"
+            aria-invalid={!!form.formState.errors.date}
+            {...form.register("date")}
+          />
+          <FieldError errors={[form.formState.errors.date]} />
+        </Field>
       </FieldGroup>
 
-      <Button type="submit" disabled={pending} className="w-full sm:w-auto">
-        {pending ? "Adding…" : "Add income"}
-      </Button>
+      <div className="flex items-center gap-2">
+        <Button type="submit" disabled={pending} className="w-full sm:w-auto">
+          {pending ? "Saving…" : isEdit ? "Save changes" : "Add income"}
+        </Button>
+        {isEdit && onCancel ? (
+          <Button
+            type="button"
+            variant="outline"
+            disabled={pending}
+            onClick={onCancel}
+          >
+            Cancel
+          </Button>
+        ) : null}
+      </div>
     </form>
   );
 }

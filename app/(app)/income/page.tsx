@@ -1,13 +1,25 @@
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
+
 import { IncomeForm } from "@/components/forms/income-form";
+import { TransactionList } from "@/components/history/transaction-list";
 import { FigLabel } from "@/components/v1/marginalia";
+import { formatMonthLabel, getCurrentMonthParam } from "@/lib/date";
+import { getIncomeHistory } from "@/lib/queries";
 
 export const metadata = {
   title: "Income",
 };
 
-export default function IncomePage() {
+export default async function IncomePage() {
+  const { userId } = await auth();
+  if (!userId) redirect("/sign-in?redirect_url=/income");
+
+  const month = getCurrentMonthParam();
+  const items = await getIncomeHistory(userId, { month });
+
   return (
-    <div className="mx-auto max-w-lg space-y-6">
+    <div className="mx-auto max-w-3xl space-y-8">
       <div className="space-y-3">
         <FigLabel figure="02" title="Income Entry" meta="Credit" />
         <h1 className="font-display text-3xl font-semibold tracking-[-0.04em]">
@@ -18,14 +30,28 @@ export default function IncomePage() {
         </p>
       </div>
 
-      <div className="border border-border bg-card/20">
-        <div className="border-b border-border px-4 py-3 sm:px-5">
-          <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-            Income · Amount required · Source optional
-          </p>
+      <div className="grid gap-8 lg:grid-cols-2">
+        <div className="border border-border bg-card/20">
+          <div className="border-b border-border px-4 py-3 sm:px-5">
+            <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+              Income · Amount required · Source optional
+            </p>
+          </div>
+          <div className="px-4 py-5 sm:px-5">
+            <IncomeForm />
+          </div>
         </div>
-        <div className="px-4 py-5 sm:px-5">
-          <IncomeForm />
+
+        <div className="space-y-3">
+          <FigLabel
+            figure="02a"
+            title="This Month"
+            meta={formatMonthLabel(month)}
+          />
+          <TransactionList
+            items={items}
+            emptyMessage="No income logged this month yet."
+          />
         </div>
       </div>
     </div>

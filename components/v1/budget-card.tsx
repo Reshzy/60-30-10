@@ -63,6 +63,7 @@ export function V1BudgetCard({
         </div>
         <AnimatedProgress
           value={progress}
+          aria-label={`${title} spent of allocated`}
           className="h-1 rounded-none bg-border/60"
           barClassName={cn(
             "rounded-none",
