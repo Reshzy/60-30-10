@@ -54,6 +54,7 @@ export function TransactionList({
   useEffect(() => {
     const el = listRef.current;
     if (!el || items.length === 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const rows = el.querySelectorAll<HTMLElement>("[data-history-item]");
     const ctx = gsap.context(() => {
@@ -72,7 +73,7 @@ export function TransactionList({
 
   if (items.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
+      <p className="rounded-[2px] border border-dashed border-border bg-card/10 px-4 py-10 text-center text-sm text-muted-foreground">
         {emptyMessage}
       </p>
     );
@@ -81,7 +82,7 @@ export function TransactionList({
   return (
     <ul
       ref={listRef}
-      className="divide-y divide-border rounded-xl border border-border/70 bg-card shadow-soft"
+      className="divide-y divide-border rounded-[2px] border border-border bg-card/20"
     >
       {items.map((item) => (
         <li

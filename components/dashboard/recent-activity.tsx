@@ -13,7 +13,7 @@ export function RecentActivity({
   return (
     <div className="space-y-3">
       <FigLabel
-        figure="03"
+        figure="01b"
         title="Recent Activity"
         meta={
           <Link

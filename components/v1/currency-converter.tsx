@@ -64,15 +64,19 @@ function AnimatedAmount({
 
 export function CurrencyConverter({
   figure = "03",
+  /** `embedded` skips Fig/h2 when the page already provides the header. */
+  variant = "standalone",
   className,
 }: {
   figure?: string;
+  variant?: "standalone" | "embedded";
   className?: string;
 }) {
   const { currency, rates, error } = useCurrency();
   const [amount, setAmount] = useState("100");
   const [from, setFrom] = useState(currency);
   const [to, setTo] = useState(currency === "EUR" ? "USD" : "EUR");
+  const embedded = variant === "embedded";
 
   const amountValue = Number(amount.replace(/[,\s]/g, "")) || 0;
 
@@ -99,21 +103,35 @@ export function CurrencyConverter({
         className
       )}
     >
-      <FigLabel
-        figure={figure}
-        title="Currency Converter"
-        meta={error ? "Rates unavailable · Showing USD" : "Live · Updated hourly"}
-      />
+      {!embedded ? (
+        <FigLabel
+          figure={figure}
+          title="Currency Converter"
+          meta={
+            error ? "Rates unavailable · Showing USD" : "Live · Updated hourly"
+          }
+        />
+      ) : null}
 
       <div className="border border-border bg-card/30">
-        <div className="border-b border-border px-4 py-4 sm:px-6">
-          <h2 className="font-display text-xl font-semibold tracking-[-0.03em] sm:text-2xl">
-            Convert between currencies
-          </h2>
-          <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Rates are pulled from ExchangeRate-API and refresh every hour.
-          </p>
-        </div>
+        {!embedded ? (
+          <div className="border-b border-border px-4 py-4 sm:px-6">
+            <h2 className="font-display text-xl font-semibold tracking-[-0.03em] sm:text-2xl">
+              Convert between currencies
+            </h2>
+            <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Rates are pulled from ExchangeRate-API and refresh every hour.
+            </p>
+          </div>
+        ) : (
+          <div className="border-b border-border px-4 py-3 sm:px-5">
+            <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+              {error
+                ? "Rates unavailable · Showing USD"
+                : "Live rates · Refresh hourly"}
+            </p>
+          </div>
+        )}
 
         <div className="space-y-6 px-4 py-6 sm:px-6">
           <div className="space-y-2">

@@ -192,7 +192,7 @@ export default async function DashboardPage({
 
       <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
         <div className="space-y-3">
-          <FigLabel figure="02" title="Category Breakdown" />
+          <FigLabel figure="01a" title="Category Breakdown" />
           <div className="border border-border bg-card/20 p-4">
             <CategoryChart data={chartData} />
           </div>
