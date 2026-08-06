@@ -75,13 +75,13 @@ export function V1BudgetCard({
           <div>
             <dt className="text-muted-foreground">Allocated</dt>
             <dd className="mt-1 text-sm font-medium tracking-normal text-foreground normal-case tabular-nums">
-              {format(allocated)}
+              <CountUp valueCents={allocated} />
             </dd>
           </div>
           <div>
             <dt className="text-muted-foreground">Spent</dt>
             <dd className="mt-1 text-sm font-medium tracking-normal text-foreground normal-case tabular-nums">
-              {format(spent)}
+              <CountUp valueCents={spent} />
             </dd>
           </div>
         </dl>

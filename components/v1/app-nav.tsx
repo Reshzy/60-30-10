@@ -4,6 +4,7 @@ import { UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { CurrencySwitcher } from "@/components/forms/currency-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +31,7 @@ export function V1AppNav() {
             60-30-10
           </Link>
           <div className="flex items-center gap-1">
+            <CurrencySwitcher variant="nav" />
             <ThemeToggle />
             <UserButton
               appearance={{

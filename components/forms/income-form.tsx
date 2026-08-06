@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTransition } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { createIncome, updateIncome } from "@/actions/income";
@@ -10,14 +10,18 @@ import { useCurrency } from "@/components/providers/currency-provider";
 import { Button } from "@/components/ui/button";
 import {
   Field,
-  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { dollarsToCents } from "@/lib/money";
+import {
+  majorUnitsToUsdCents,
+  SUPPORTED_CURRENCIES,
+  ZERO_DECIMAL_CURRENCIES,
+} from "@/lib/currency";
 import { getTodayDateString } from "@/lib/date";
+import { centsToDollars } from "@/lib/money";
 import { incomeSchema, type IncomeInput } from "@/lib/validations";
 
 type IncomeFormProps = {
@@ -37,7 +41,10 @@ export function IncomeForm({
 }: IncomeFormProps) {
   const [pending, startTransition] = useTransition();
   const isEdit = mode === "edit";
-  const { currency, format } = useCurrency();
+  const { currency, rates } = useCurrency();
+  const symbol =
+    SUPPORTED_CURRENCIES.find((c) => c.code === currency)?.symbol ?? currency;
+  const zeroDecimal = ZERO_DECIMAL_CURRENCIES.has(currency);
 
   const form = useForm<IncomeInput>({
     resolver: zodResolver(incomeSchema),
@@ -48,15 +55,16 @@ export function IncomeForm({
     },
   });
 
-  const watchedAmount = useWatch({ control: form.control, name: "amount" });
-  const showConvertedHint =
-    currency !== "USD" && Number.isFinite(watchedAmount) && watchedAmount > 0;
-
   function onSubmit(values: IncomeInput) {
     startTransition(async () => {
+      const usdAmount = centsToDollars(
+        majorUnitsToUsdCents(values.amount, currency, rates)
+      );
+      const payload = { ...values, amount: usdAmount };
+
       const result = isEdit
-        ? await updateIncome(incomeId!, values)
-        : await createIncome(values);
+        ? await updateIncome(incomeId!, payload)
+        : await createIncome(payload);
 
       if (!result.success) {
         toast.error(result.error);
@@ -86,24 +94,28 @@ export function IncomeForm({
     >
       <FieldGroup>
         <Field data-invalid={!!form.formState.errors.amount}>
-          <FieldLabel htmlFor="income-amount">Amount</FieldLabel>
-          <Input
-            id="income-amount"
-            type="number"
-            step="0.01"
-            min="0"
-            inputMode="decimal"
-            placeholder="0.00"
-            className="tabular-nums"
-            aria-invalid={!!form.formState.errors.amount}
-            {...form.register("amount", { valueAsNumber: true })}
-          />
-          {showConvertedHint ? (
-            <FieldDescription>
-              ≈ {format(dollarsToCents(watchedAmount))} · amounts are entered
-              and stored in USD
-            </FieldDescription>
-          ) : null}
+          <FieldLabel htmlFor="income-amount">
+            Amount ({currency})
+          </FieldLabel>
+          <div className="relative">
+            <span
+              className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm text-muted-foreground"
+              aria-hidden
+            >
+              {symbol}
+            </span>
+            <Input
+              id="income-amount"
+              type="number"
+              step={zeroDecimal ? "1" : "0.01"}
+              min="0"
+              inputMode="decimal"
+              placeholder={zeroDecimal ? "0" : "0.00"}
+              className="pl-8 tabular-nums"
+              aria-invalid={!!form.formState.errors.amount}
+              {...form.register("amount", { valueAsNumber: true })}
+            />
+          </div>
           <FieldError errors={[form.formState.errors.amount]} />
         </Field>
 

@@ -5,7 +5,6 @@ import { redirect } from "next/navigation";
 import { CategoryChart } from "@/components/dashboard/category-chart";
 import { MonthNav } from "@/components/dashboard/month-nav";
 import { RecentActivity } from "@/components/dashboard/recent-activity";
-import { Money } from "@/components/money";
 import { V1BudgetCard } from "@/components/v1/budget-card";
 import { FigLabel, RecordStrip } from "@/components/v1/marginalia";
 import { StaggerCards } from "@/components/motion/stagger-cards";
@@ -117,7 +116,7 @@ export default async function DashboardPage({
         <RecordStrip
           items={[
             <>
-              Income <Money cents={summary.totalIncome} />
+              Income <CountUp valueCents={summary.totalIncome} />
             </>,
             `Needs ${balances.needs.percent}% · Wants ${balances.wants.percent}% · Savings ${balances.savings.percent}%`,
           ]}
@@ -129,7 +128,7 @@ export default async function DashboardPage({
           </span>
           {" of "}
           <span className="text-foreground tabular-nums">
-            <Money cents={summary.totalIncome} />
+            <CountUp valueCents={summary.totalIncome} />
           </span>{" "}
           income
         </p>

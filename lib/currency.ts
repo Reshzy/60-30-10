@@ -136,6 +136,19 @@ export function convertUsdCentsTo(
   return centsToDollars(usdCents) * rate;
 }
 
+/**
+ * Converts a major-unit amount in `currency` into USD cents for storage.
+ * Triangulates through the USD-based rate table (amount / rate → USD).
+ */
+export function majorUnitsToUsdCents(
+  amount: number,
+  currency: string,
+  rates: Record<string, number>
+): number {
+  const rate = rates[currency] ?? 1;
+  return Math.round((amount / rate) * 100);
+}
+
 /** Converts a major-unit amount between two arbitrary currencies, triangulating through USD. */
 export function convertBetween(
   amount: number,
