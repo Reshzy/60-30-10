@@ -10,7 +10,12 @@ import { FigLabel, RecordStrip } from "@/components/v1/marginalia";
 import { StaggerCards } from "@/components/motion/stagger-cards";
 import { CountUp } from "@/components/motion/count-up";
 import { buttonVariants } from "@/components/ui/button";
-import { formatMonthLabel, isCurrentMonth, normalizeMonthParam } from "@/lib/date";
+import {
+  formatMonthLabel,
+  isCurrentMonth,
+  monthPath,
+  normalizeMonthParam,
+} from "@/lib/date";
 import { getBudgetSummary, getHistory, hasAnyActivity } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -66,7 +71,7 @@ export default async function DashboardPage({
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <Link
-              href="/income"
+              href={monthPath("/income", month)}
               className={cn(
                 buttonVariants({ size: "default" }),
                 "min-h-11 rounded-[2px] px-4 font-mono text-[10px] tracking-[0.12em] uppercase"
@@ -91,7 +96,10 @@ export default async function DashboardPage({
         </div>
 
         {everHadActivity ? (
-          <RecentActivity items={recentItems} />
+          <RecentActivity
+            items={recentItems}
+            viewAllHref={monthPath("/history", month)}
+          />
         ) : null}
       </div>
     );
@@ -135,7 +143,7 @@ export default async function DashboardPage({
 
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <Link
-            href="/expenses"
+            href={monthPath("/expenses", month)}
             className={cn(
               buttonVariants({ size: "default" }),
               "min-h-11 rounded-[2px] px-4 font-mono text-[10px] tracking-[0.12em] uppercase"
@@ -144,7 +152,7 @@ export default async function DashboardPage({
             Log expense
           </Link>
           <Link
-            href="/income"
+            href={monthPath("/income", month)}
             className={cn(
               buttonVariants({ variant: "outline", size: "default" }),
               "min-h-11 rounded-[2px] px-4 font-mono text-[10px] tracking-[0.12em] uppercase"
@@ -189,7 +197,10 @@ export default async function DashboardPage({
             <CategoryChart data={chartData} />
           </div>
         </div>
-        <RecentActivity items={recentItems} />
+        <RecentActivity
+          items={recentItems}
+          viewAllHref={monthPath("/history", month)}
+        />
       </div>
     </div>
   );

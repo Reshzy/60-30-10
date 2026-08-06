@@ -1,33 +1,58 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
+import { MonthNav } from "@/components/dashboard/month-nav";
 import { IncomeForm } from "@/components/forms/income-form";
 import { TransactionList } from "@/components/history/transaction-list";
 import { FigLabel } from "@/components/v1/marginalia";
-import { formatMonthLabel, getCurrentMonthParam } from "@/lib/date";
-import { getIncomeHistory } from "@/lib/queries";
+import { RemainingStrip } from "@/components/v1/remaining-strip";
+import {
+  formatMonthLabel,
+  getDefaultDateForMonth,
+  isCurrentMonth,
+  normalizeMonthParam,
+} from "@/lib/date";
+import { getBudgetSummary, getIncomeHistory } from "@/lib/queries";
 
 export const metadata = {
   title: "Income",
 };
 
-export default async function IncomePage() {
+type IncomePageProps = {
+  searchParams: Promise<{ month?: string }>;
+};
+
+export default async function IncomePage({ searchParams }: IncomePageProps) {
   const { userId } = await auth();
   if (!userId) redirect("/sign-in?redirect_url=/income");
 
-  const month = getCurrentMonthParam();
-  const items = await getIncomeHistory(userId, { month });
+  const params = await searchParams;
+  const month = normalizeMonthParam(params.month);
+
+  const [summary, items] = await Promise.all([
+    getBudgetSummary(userId, month),
+    getIncomeHistory(userId, { month }),
+  ]);
+
+  const hasIncome = summary.totalIncome > 0;
+  const defaultDate = getDefaultDateForMonth(month);
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <div className="space-y-3">
-        <FigLabel figure="02" title="Income Entry" meta="Credit" />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <FigLabel figure="02" title="Income Entry" meta="Credit" />
+          <MonthNav month={month} basePath="/income" />
+        </div>
         <h1 className="font-display text-3xl font-semibold tracking-[-0.04em]">
           Add income
         </h1>
         <p className="text-sm text-muted-foreground">
-          New income is split automatically using your allocation percentages.
+          {isCurrentMonth(month)
+            ? "Pay is split by your allocation. Remainings below update after you save."
+            : `Logging for ${formatMonthLabel(month)}. Split uses that period’s income.`}
         </p>
+        <RemainingStrip balances={summary.balances} empty={!hasIncome} />
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
@@ -38,7 +63,7 @@ export default async function IncomePage() {
             </p>
           </div>
           <div className="px-4 py-5 sm:px-5">
-            <IncomeForm />
+            <IncomeForm defaultValues={{ date: defaultDate }} />
           </div>
         </div>
 

@@ -17,6 +17,7 @@ export type ActionResult =
 function revalidateIncomePaths() {
   revalidatePath("/dashboard");
   revalidatePath("/income");
+  revalidatePath("/expenses");
   revalidatePath("/history");
 }
 

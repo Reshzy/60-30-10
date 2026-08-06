@@ -15,6 +15,7 @@ import type { ActionResult } from "./income";
 function revalidateExpensePaths() {
   revalidatePath("/dashboard");
   revalidatePath("/expenses");
+  revalidatePath("/income");
   revalidatePath("/history");
 }
 

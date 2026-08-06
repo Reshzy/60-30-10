@@ -51,3 +51,17 @@ export function getTodayDateString(): string {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
+
+/** Default entry date for a month view: today in the current month, else that month's last day. */
+export function getDefaultDateForMonth(monthParam?: string | null): string {
+  const month = normalizeMonthParam(monthParam);
+  if (isCurrentMonth(month)) return getTodayDateString();
+  return getMonthRange(month).end;
+}
+
+/** Build a path, appending `?month=` only when the month is not the current one. */
+export function monthPath(path: string, monthParam?: string | null): string {
+  const month = normalizeMonthParam(monthParam);
+  if (isCurrentMonth(month)) return path;
+  return `${path}?month=${month}`;
+}

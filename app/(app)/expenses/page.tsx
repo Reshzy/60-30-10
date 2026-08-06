@@ -1,33 +1,58 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
+import { MonthNav } from "@/components/dashboard/month-nav";
 import { ExpenseForm } from "@/components/forms/expense-form";
 import { TransactionList } from "@/components/history/transaction-list";
 import { FigLabel } from "@/components/v1/marginalia";
-import { formatMonthLabel, getCurrentMonthParam } from "@/lib/date";
-import { getExpenseHistory } from "@/lib/queries";
+import { RemainingStrip } from "@/components/v1/remaining-strip";
+import {
+  formatMonthLabel,
+  getDefaultDateForMonth,
+  isCurrentMonth,
+  normalizeMonthParam,
+} from "@/lib/date";
+import { getBudgetSummary, getExpenseHistory } from "@/lib/queries";
 
 export const metadata = {
   title: "Expenses",
 };
 
-export default async function ExpensesPage() {
+type ExpensesPageProps = {
+  searchParams: Promise<{ month?: string }>;
+};
+
+export default async function ExpensesPage({ searchParams }: ExpensesPageProps) {
   const { userId } = await auth();
   if (!userId) redirect("/sign-in?redirect_url=/expenses");
 
-  const month = getCurrentMonthParam();
-  const items = await getExpenseHistory(userId, { month });
+  const params = await searchParams;
+  const month = normalizeMonthParam(params.month);
+
+  const [summary, items] = await Promise.all([
+    getBudgetSummary(userId, month),
+    getExpenseHistory(userId, { month }),
+  ]);
+
+  const hasIncome = summary.totalIncome > 0;
+  const defaultDate = getDefaultDateForMonth(month);
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <div className="space-y-3">
-        <FigLabel figure="03" title="Expense Entry" meta="Debit" />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <FigLabel figure="03" title="Expense Entry" meta="Debit" />
+          <MonthNav month={month} basePath="/expenses" />
+        </div>
         <h1 className="font-display text-3xl font-semibold tracking-[-0.04em]">
           Add expense
         </h1>
         <p className="text-sm text-muted-foreground">
-          Choose a category so balances update on your dashboard right away.
+          {isCurrentMonth(month)
+            ? "Check what’s left, then log against Needs, Wants, or Savings."
+            : `Logging for ${formatMonthLabel(month)}. Remainings reflect that period.`}
         </p>
+        <RemainingStrip balances={summary.balances} empty={!hasIncome} />
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
@@ -38,7 +63,7 @@ export default async function ExpensesPage() {
             </p>
           </div>
           <div className="px-4 py-5 sm:px-5">
-            <ExpenseForm />
+            <ExpenseForm defaultValues={{ date: defaultDate }} />
           </div>
         </div>
 
